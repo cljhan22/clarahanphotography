@@ -82,10 +82,10 @@
 		<img
 			class="mobile-menu-wordmark"
 			loading="lazy"
-			src="/assets/images/ui/mobile-menu-wordmark.webp"
+			src="/assets/images/ui/mobile-menu-clara.webp"
 			alt="Clara Han Photography"
-			width="200"
-			height="123"
+			width="357"
+			height="155"
 		/>
 	</a>
 	<button

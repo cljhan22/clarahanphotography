@@ -542,9 +542,9 @@ button {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    top: calc(7 * var(--u));
-    width: calc(51 * var(--u));
-    height: calc(31 * var(--u));
+    top: calc(9 * var(--u));
+    width: calc(76 * var(--u));
+    height: calc(33 * var(--u));
     object-fit: contain;
     z-index: 3;
   }
