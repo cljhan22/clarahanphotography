@@ -4,10 +4,21 @@
  * It only exists in the development server and is never part of the built site.
  */
 import { execFile } from 'node:child_process';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
-import { EditError, editText, move, moveSection, readMoves, swapPhotos } from './source.js';
+import sharp from 'sharp';
+import {
+	EditError,
+	editPhoto,
+	editText,
+	move,
+	moveSection,
+	photoLibrary,
+	readMoves,
+	swapPhotos
+} from './source.js';
 
 const run = promisify(execFile);
 const PAGES = {
@@ -16,13 +27,18 @@ const PAGES = {
 	'/editor/editor.css': 'editor.css'
 };
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
-const EDITS = { text: editText, move, section: moveSection, photos: swapPhotos };
+const EDITS = { text: editText, move, section: moveSection, photos: swapPhotos, photo: editPhoto };
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
 
 export function websiteEditor() {
 	return {
 		name: 'website-editor',
 		apply: 'serve',
+		/** Adding a photo shouldn't redraw the page while its panel is open. */
+		hotUpdate({ file }) {
+			const quiet = file.endsWith('photo-manifest.json') && this.environment.name === 'client';
+			if (quiet) return [];
+		},
 		configureServer(server) {
 			const root = server.config.root;
 			const undo = [];
@@ -40,6 +56,8 @@ export function websiteEditor() {
 					await mkdir(path.dirname(target), { recursive: true });
 					await writeFile(target, content);
 				}
+				// Let the dev server notice before the page refreshes.
+				await new Promise((resolve) => setTimeout(resolve, 300));
 			}
 
 			const read = async (files) => {
@@ -81,6 +99,9 @@ export function websiteEditor() {
 			}
 
 			async function publish() {
+				if (!(await git('remote'))) {
+					throw new EditError('This is the mock-up, so there is nowhere to publish it yet.');
+				}
 				try {
 					await run('npm', ['run', 'check'], { cwd: root, timeout: 120_000, maxBuffer: 1e8 });
 				} catch {
@@ -134,8 +155,59 @@ export function websiteEditor() {
 				};
 			}
 
+			/** Adds a photo from this Mac. The original file is left alone. */
+			async function upload({ name, data }) {
+				let photo = Buffer.from(data, 'base64');
+				if (/\.hei[cf]$/i.test(name)) {
+					// iPhone photos: macOS can read them, the image library can't.
+					const folder = await mkdtemp(path.join(tmpdir(), 'photo-'));
+					const [from, to] = [path.join(folder, 'in.heic'), path.join(folder, 'out.jpg')];
+					try {
+						await writeFile(from, photo);
+						await run('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '100', from, '--out', to]);
+						photo = await readFile(to);
+					} catch {
+						throw new EditError("That photo couldn't be opened. Try saving it as a JPG first.");
+					} finally {
+						await rm(folder, { recursive: true, force: true });
+					}
+				}
+				const slug =
+					path
+						.parse(name)
+						.name.normalize('NFKD')
+						.toLowerCase()
+						.replace(/[^a-z0-9]+/g, '-')
+						.replace(/^-|-$/g, '')
+						.slice(0, 60) || 'photo';
+				const folder = path.join(root, 'static/assets/images/uploads');
+				await mkdir(folder, { recursive: true });
+				const taken = (file) =>
+					access(path.join(folder, file)).then(
+						() => true,
+						() => false
+					);
+				let file = `${slug}.webp`;
+				for (let i = 2; await taken(file); i++) file = `${slug}-${i}.webp`;
+				try {
+					await sharp(photo)
+						.rotate()
+						.resize({ width: 2400, height: 2400, fit: 'inside', withoutEnlargement: true })
+						.toColourspace('srgb')
+						.webp({ quality: 92, smartSubsample: true })
+						.toFile(path.join(folder, file));
+				} catch {
+					await rm(path.join(folder, file), { force: true });
+					throw new EditError("That file couldn't be opened as a photo. JPG and PNG work best.");
+				}
+				await run(process.execPath, ['scripts/optimize-images.js'], { cwd: root });
+				return { src: `/assets/images/uploads/${file}` };
+			}
+
 			const actions = {
 				status: () => ({}),
+				library: async () => ({ library: await photoLibrary(root) }),
+				upload,
 				publish,
 				undo: () => step(undo, redo),
 				redo: () => step(redo, undo)
@@ -167,7 +239,7 @@ export function websiteEditor() {
 				for await (const chunk of req) text += chunk;
 				const work = async () => {
 					const body = JSON.parse(text || '{}');
-					const result = actions[name] ? await actions[name]() : await edit(name, body);
+					const result = actions[name] ? await actions[name](body) : await edit(name, body);
 					return { ...result, ...(await status()) };
 				};
 				queue = queue.then(work).then(

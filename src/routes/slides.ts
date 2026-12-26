@@ -1,86 +1,30 @@
 import type { Photo } from '#lib/types.ts';
 
-export const heroSlides: Photo[] = [
+/** The left half of the homepage opening. */
+export const slides: Photo[] = [
 	{
 		src: '/assets/images/home/hero-slide-1.webp',
-		alt: 'Intimate wedding reception dining room at The Perry House in Monterey',
-		width: 1200,
-		height: 1809,
+		alt: 'A couple hiding a kiss behind a bouquet of red tulips',
 		priority: true
 	},
 	{
 		src: '/assets/images/home/hero-slide-2.webp',
-		alt: 'Bay Area couple portrait in soft natural light',
-		width: 1200,
-		height: 1800
+		alt: 'Reception room set with white linen and blue napkins'
 	},
 	{
 		src: '/assets/images/home/hero-slide-3.webp',
-		alt: 'Editorial California engagement portrait by Clara Han',
-		width: 1200,
-		height: 1800
+		alt: 'A couple sitting close on sunlit steps'
 	},
 	{
 		src: '/assets/images/home/hero-slide-4.webp',
-		alt: 'Engagement session at Montalvo Arts Center in Saratoga',
-		width: 1200,
-		height: 1800
+		alt: 'Newlyweds walking hand in hand across a covered terrace'
 	},
 	{
 		src: '/assets/images/home/hero-slide-5.webp',
-		alt: 'Coastal California elopement moment by the ocean',
-		width: 1200,
-		height: 1800
+		alt: 'A bouquet of lilies resting on mossy rocks by the ocean'
 	},
 	{
 		src: '/assets/images/home/hero-slide-6.webp',
-		alt: 'Couple embracing outdoors during golden hour',
-		width: 1200,
-		height: 1800
-	}
-];
-
-export const triptychSlides: Photo[] = [
-	{
-		src: '/assets/images/home/triptych-slide-1.webp',
-		alt: 'Editorial couple portrait in the San Francisco Bay Area',
-		width: 800,
-		height: 1200
-	},
-	{
-		src: '/assets/images/home/triptych-slide-2.webp',
-		alt: 'Coastal California couple portrait at sunset',
-		width: 800,
-		height: 1200
-	},
-	{
-		src: '/assets/images/home/triptych-slide-3.webp',
-		alt: 'Golden hour engagement session at Mori Point in Pacifica',
-		width: 800,
-		height: 1200
-	},
-	{
-		src: '/assets/images/home/triptych-slide-4.webp',
-		alt: 'Windansea Beach elopement in La Jolla',
-		width: 800,
-		height: 1200
-	},
-	{
-		src: '/assets/images/home/triptych-slide-5.webp',
-		alt: 'Candid outdoor engagement portrait',
-		width: 800,
-		height: 1200
-	},
-	{
-		src: '/assets/images/home/triptych-slide-6.webp',
-		alt: 'Couple walking along coastal cliffs in California',
-		width: 800,
-		height: 1200
-	},
-	{
-		src: '/assets/images/home/triptych-slide-7.webp',
-		alt: 'Romantic sunset engagement moment',
-		width: 800,
-		height: 1200
+		alt: 'Newlyweds looking up from a curved brick staircase'
 	}
 ];

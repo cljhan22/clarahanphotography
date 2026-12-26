@@ -48,12 +48,12 @@
 
 <Seo {seo} />
 
-<section class="band contact-section">
-	<h1 class="t-heading contact-page-heading">Inquire &amp; Connect</h1>
-
+<section class="contact">
+	<h1 class="heading">Inquire &amp; Connect</h1>
+	<div class="contact-main">
 	<TabBar class="contact-tabs-bar" label="Inquiry category" {tabs} bind:active />
 
-	<p class="t-body contact-intro" style:display={submitted ? 'none' : undefined}>
+	<p class="contact-intro" style:display={submitted ? 'none' : undefined}>
 		Every meaningful story begins with a conversation. Use the form below to share your vision, your
 		plans, and what matters most to you. I'll be in touch soon with availability, next steps, and
 		all the information you need to move forward with confidence.
@@ -77,56 +77,51 @@
 			aria-hidden="true"
 		/>
 
-		<label class="sr-only" for="fullName">Full Name</label>
+		<label for="fullName">Full Name</label>
 		<input
 			class="contact-field"
 			id="fullName"
 			name="fullName"
 			type="text"
-			placeholder="Full Name"
 			autocomplete="name"
 			required
 		/>
 
-		<label class="sr-only" for="email">Email</label>
+		<label for="email">Email</label>
 		<input
 			class="contact-field"
 			id="email"
 			name="email"
 			type="email"
-			placeholder="Email"
 			autocomplete="email"
 			required
 		/>
 
-		<label class="sr-only" for="instagram">Instagram</label>
+		<label for="instagram">Instagram</label>
 		<input
 			class="contact-field"
 			id="instagram"
 			name="instagram"
 			type="text"
-			placeholder="Instagram"
 		/>
 
-		<label class="sr-only" for="package">Which package are you drawn to?</label>
+		<label for="package">Which package are you drawn to?</label>
 		<input
 			class="contact-field"
 			id="package"
 			name="package"
 			type="text"
-			placeholder="Which package are you drawn to?"
 		/>
 
-		<label class="sr-only" for="date">Do you have a preferred date in mind?</label>
+		<label for="date">Do you have a preferred date in mind?</label>
 		<input
 			class="contact-field"
 			id="date"
 			name="date"
 			type="text"
-			placeholder="Do you have a preferred date in mind?"
 		/>
 
-		<label class="sr-only" for="story">Tell me about your story</label>
+		<label for="story">Tell me about your story</label>
 		<textarea
 			class="contact-field contact-textarea"
 			id="story"
@@ -137,19 +132,20 @@
 		<p class={['contact-error', error && 'is-visible']} role="alert">{error}</p>
 
 		<div class="contact-submit-wrap">
-			<button type="submit" class="btn btn-primary contact-submit" aria-disabled={sending}>
+			<button type="submit" class="btn btn-outline contact-submit" aria-disabled={sending}>
 				{sending ? 'Sending…' : "Let's Connect"}
 			</button>
 		</div>
 	</form>
 
 	<div class={['contact-thanks', submitted && 'is-visible']} aria-live="polite">
-		<h2 class="t-heading">Thank You for Reaching Out</h2>
-		<p class="t-sub">Your inquiry has been received</p>
-		<p class="t-body">
+		<h2 class="heading">Thank You for Reaching Out</h2>
+		<p>Your inquiry has been received</p>
+		<p>
 			Thank you so much for sharing a glimpse into your story. I will be in touch soon with
 			availability and next steps.
 		</p>
-		<button type="button" class="btn btn-primary" onclick={reset}>Send Another Inquiry</button>
+		<button type="button" class="btn" onclick={reset}>Send Another Inquiry</button>
+	</div>
 	</div>
 </section>

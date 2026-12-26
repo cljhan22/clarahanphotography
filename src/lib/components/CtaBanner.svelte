@@ -1,18 +1,18 @@
-<!-- "Intentional Storytelling" call to action that closes most pages. -->
+<!-- The full-screen photo that closes most pages. -->
 <script lang="ts">
-	import type { Photo } from '#lib/types.ts';
-	import ParallaxBanner from './ParallaxBanner.svelte';
+	import ResponsivePhoto from './ResponsivePhoto.svelte';
 
 	interface Props {
-		class: string;
-		image?: Omit<Photo, 'alt'>;
+		image?: string;
+		/** Which part of the photo to keep in view, as for `object-position`. */
+		focus?: string;
 		text?: string;
 		actions?: { label: string; href: string }[];
 	}
 
 	let {
-		class: className,
-		image = { src: '/assets/images/couples/cta-bg.webp', width: 1600, height: 1157 },
+		image = '/assets/images/couples/cta-bg.webp',
+		focus,
 		text = "If you're drawn to the idea of experiencing the day fully relaxed and present, I'd love to be part of such a special celebration. Let's connect.",
 		actions = [
 			{ label: 'Get in Touch', href: '/contact/' },
@@ -21,14 +21,18 @@
 	}: Props = $props();
 </script>
 
-<section class="band">
-	<ParallaxBanner class="cta-banner {className}" {image}>
-		<h2 class="t-title t-light">Intentional Storytelling</h2>
-		<p class="t-sub t-light">{text}</p>
-		<div class="cta-actions">
-			{#each actions as { label, href } (href)}
-				<a class="btn btn-secondary" {href}>{label}</a>
-			{/each}
-		</div>
-	</ParallaxBanner>
+<section class="banner cta">
+	<ResponsivePhoto
+		src={image}
+		alt=""
+		sizes="(max-width: 768px) 240vw, 100vw"
+		style={focus && `object-position: ${focus}`}
+	/>
+	<h2 class="heading">Intentional Storytelling</h2>
+	<p>{text}</p>
+	<div class="cta-actions">
+		{#each actions as { label, href } (href)}
+			<a class="btn btn-light" {href}>{label}</a>
+		{/each}
+	</div>
 </section>

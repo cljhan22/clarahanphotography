@@ -5,6 +5,13 @@ export interface Photo {
 	height?: number;
 	/** Above the fold: fetch eagerly at high priority instead of lazy-loading. */
 	priority?: boolean;
+	/** Crop to this width ÷ height. The full photo still opens in the viewer. */
+	ratio?: number;
+	/** Which part to keep when cropping, as for `object-position`. */
+	focus?: string;
+	/** Small caption underneath, and the page it leads to. */
+	caption?: string;
+	href?: string;
 }
 
 export interface SeoData {

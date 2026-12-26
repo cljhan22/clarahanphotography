@@ -16,6 +16,6 @@
 </script>
 
 <figure {...rest} class="article-figure">
-	<PhotoButton {photos} {index} sizes="(max-width: 768px) 95vw, {width}px" />
-	<figcaption class="t-caption">{caption}</figcaption>
+	<PhotoButton {photos} {index} sizes="(max-width: 768px) 90vw, {width}px" />
+	<figcaption>{caption}</figcaption>
 </figure>

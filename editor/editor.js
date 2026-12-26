@@ -2,7 +2,7 @@ const $ = (selector) => document.querySelector(selector);
 const frame = $('#site');
 
 const HINTS = {
-	text: 'Click any words to change them. Press Enter or click away to save, or Esc to cancel. Shift + Enter starts a new line.',
+	text: 'Click any words to change them, then press Enter to save or Esc to cancel. Click any photo to replace it or adjust its crop.',
 	move: 'Drag words, buttons or photos where you want them. Drop one gallery photo on another to swap them. Use the arrows on a section to move the whole section.',
 	browse: 'Preview: links, tabs and photos work just as they do for visitors.'
 };
@@ -64,6 +64,7 @@ function press(attribute, value) {
 
 function setMode(next) {
 	finishText();
+	closePhoto();
 	select(null);
 	mode = next;
 	press('mode', mode);
@@ -102,6 +103,7 @@ for (const button of document.querySelectorAll('[data-mode]')) {
 for (const button of document.querySelectorAll('[data-screen]')) {
 	button.onclick = () => {
 		finishText();
+		closePhoto();
 		select(null);
 		screen = button.dataset.screen;
 		press('screen', screen);
@@ -115,6 +117,7 @@ for (const name of ['undo', 'redo']) {
 }
 $('#page').onchange = (event) => {
 	finishText();
+	closePhoto(false);
 	frame.src = event.target.value;
 };
 $('#publish').onclick = () => $('#confirm').showModal();
@@ -179,7 +182,8 @@ function movable(el) {
 		return item && { el: item, photo: true, gallery };
 	}
 	const target =
-		el.closest('figure, .story-card, .blog-card, .process-item, .article-fact') ??
+		el.closest('figure, .story, .article-fact') ??
+		el.closest('.film')?.closest('main div') ??
 		el.closest('.slideshow, .photo-frame, .crop-frame, .blog-featured-media, [role=tablist]') ??
 		el.closest('ul, dl') ??
 		textBlock(el);
@@ -188,6 +192,14 @@ function movable(el) {
 	if (!place || place.repeated) return { el: target, fixed: true };
 	if (place.component && !MOVABLE.includes(place.component)) return { el: target, fixed: true };
 	return { el: target, loc: place.loc };
+}
+
+/** The photo at a spot, even when words or a tint lie over it. */
+function photoAt(x, y) {
+	const images = page.doc
+		.elementsFromPoint(x, y)
+		.filter((el) => el.tagName === 'IMG' && el.closest('main') && el.__svelte_meta);
+	return images.find((image) => image.matches('.is-active')) ?? images[0] ?? null;
 }
 
 /* ------------------------------- In the page ------------------------------ */
@@ -206,6 +218,7 @@ function attach() {
 	style.textContent = `
 		.editing main *, .editing footer * { pointer-events: auto !important; }
 		.editing main :is(h1,h2,h3,p,a,li,dt,dd,button,summary,figcaption,span,strong,em,time) { cursor: text; }
+		.editing:not(.moving) main img { cursor: pointer; }
 		.moving main * { cursor: grab !important; }
 		[contenteditable=true] { outline: 2px solid #8a5a44 !important; outline-offset: 4px; cursor: text !important; }`;
 	doc.head.append(style);
@@ -317,7 +330,9 @@ function attach() {
 		if (mode === 'text') {
 			const block = textBlock(at(event) ?? target);
 			// Let tabs and questions open before typing starts.
-			if (block) setTimeout(() => startText(block, event.clientX, event.clientY));
+			if (block) return setTimeout(() => startText(block, event.clientX, event.clientY));
+			const photo = photoAt(event.clientX, event.clientY);
+			if (photo && !target.closest(PASS_THROUGH)) setTimeout(() => openPhoto(photo));
 		}
 	});
 	on('submit', (event) => mode !== 'browse' && stop(event));
@@ -328,7 +343,10 @@ function attach() {
 		if (mode === 'browse' || ours(event) || editing) return;
 		const el = at(event);
 		if (!el) return;
-		if (mode === 'text') return page.hover(textBlock(el));
+		if (picture) return;
+		if (mode === 'text') {
+			return page.hover(textBlock(el) ?? photoAt(event.clientX, event.clientY));
+		}
 		showSection(el);
 		if (!chosen) {
 			const found = movable(el);
@@ -355,6 +373,7 @@ function attach() {
 	on('pointercancel', () => drag && endDrag(true));
 	on('scroll', () => {
 		page.refresh();
+		if (picture) return page.cover(page.part('box'), picture.el);
 		if (!chosen) page.hover(null);
 	});
 
@@ -443,6 +462,7 @@ function read(el) {
 
 function startText(el, x, y) {
 	if (busy || editing || mode !== 'text' || !el.isConnected) return;
+	closePhoto();
 	page.hover(null);
 	const { file, line, column } = el.__svelte_meta.loc;
 	editing = { el, loc: { file, line, column }, before: read(el), page: page.path };
@@ -471,6 +491,193 @@ async function finishText(cancel = false) {
 	if (words(before) === words(after)) return;
 	if (cancel || !(await send('text', { loc, before, after, page: path }))) reload();
 }
+
+/* --------------------------------- Photos --------------------------------- */
+
+let picture = null;
+let library = null;
+
+const thumbnail = (src) =>
+	src.replace('/assets/images/', '/assets/optimized/').replace(/\.\w+$/, '-400.webp');
+const range = (id) => $(`#${id} input`);
+
+async function openPhoto(el) {
+	if (busy || editing || picture?.el === el || !el.isConnected) return;
+	closePhoto();
+	const place = placedBy(el);
+	if (!place) return;
+	const group = el.closest('.masonry-3col, .masonry-2col, .slideshow');
+	const figure = el.closest('.article-figure');
+	const src = el.getAttribute('src');
+	const photos = group
+		? [...group.querySelectorAll('img')].map((image) => image.getAttribute('src'))
+		: figure && [src];
+	const [x, y] = page.win.getComputedStyle(el).objectPosition.split(' ').map(parseFloat);
+	picture = { el, loc: place.loc, src, photos, x, y, change: {}, film: el.closest('.film') };
+
+	$('#photo-now').src = thumbnail(src);
+	$('#photo-alt').hidden = !el.alt;
+	$('#photo-alt textarea').value = el.alt;
+	$('#photo-shape').hidden = !(photos && picture.film);
+	$('#photo-remove').hidden = !group || photos.length < 2;
+	// Open beside the photo, not over it.
+	const { left, width } = el.getBoundingClientRect();
+	$('#photo').classList.toggle('left', left + width / 2 > page.win.innerWidth / 2 + 1);
+	$('#photo').hidden = false;
+	$('#photo .photo-body').scrollTop = 0;
+	range('photo-x').value = x;
+	range('photo-y').value = y;
+	page.part('box').className = 'chosen';
+	showCrop();
+}
+
+/** Offers only the direction in which part of the photo is hidden. */
+function showCrop() {
+	const { el, film, change } = picture;
+	const box = el.getBoundingClientRect();
+	const chosenPhoto = library?.find((photo) => photo.src === (change.src ?? picture.src));
+	const natural = chosenPhoto
+		? chosenPhoto.width / chosenPhoto.height
+		: el.naturalWidth / el.naturalHeight;
+	const difference = natural / (box.width / box.height);
+	$('#photo-y').hidden = !(difference < 0.99);
+	$('#photo-x').hidden = !(difference > 1.01);
+	$('#photo-whole').hidden = difference < 0.99 || difference > 1.01;
+	const shape = film ? box.width / box.height : 0;
+	for (const button of document.querySelectorAll('[data-shape]')) {
+		const value = Number(button.dataset.shape) || natural;
+		button.setAttribute('aria-pressed', String(Math.abs(shape - value) < 0.02));
+	}
+	page.cover(page.part('box'), el);
+}
+
+function closePhoto(restore = true) {
+	if (!picture) return;
+	const changed = Object.keys(picture.change).length > 0;
+	picture = null;
+	$('#photo').hidden = true;
+	if (page) page.part('box').hidden = true;
+	if (restore && changed) reload();
+}
+
+function usePhoto({ src, alt }) {
+	const { el, change } = picture;
+	change.src = src;
+	el.removeAttribute('srcset');
+	el.src = src;
+	$('#photo-now').src = thumbnail(src);
+	$('#photo-alt textarea').value = alt;
+	el.addEventListener('load', () => picture?.el === el && showCrop(), { once: true });
+}
+
+async function loadLibrary() {
+	if (!(await send('library', {}, 'Finding photos…'))) return false;
+	library = state.library;
+	return true;
+}
+
+function showLibrary() {
+	const words = $('#library input').value.toLowerCase().split(/\s+/).filter(Boolean);
+	const matches = library.filter((photo) =>
+		words.every((word) => `${photo.alt} ${photo.src}`.toLowerCase().includes(word))
+	);
+	$('#library-grid').replaceChildren(
+		...matches.map((photo) => {
+			const button = document.createElement('button');
+			const image = new Image();
+			Object.assign(image, { loading: 'lazy', src: thumbnail(photo.src), alt: photo.alt });
+			// Small photos have no web-sized copy.
+			image.onerror = () => {
+				image.onerror = null;
+				image.src = photo.src;
+			};
+			button.title = photo.alt;
+			button.setAttribute('aria-label', photo.alt || photo.src.split('/').at(-1));
+			button.append(image);
+			button.onclick = () => {
+				$('#library').close();
+				usePhoto(photo);
+			};
+			return button;
+		})
+	);
+	if (!matches.length) $('#library-grid').innerHTML = '<p>No photos match that.</p>';
+}
+
+$('#photo-choose').onclick = async () => {
+	if (busy || !(await loadLibrary())) return;
+	$('#library input').value = '';
+	showLibrary();
+	$('#library').showModal();
+};
+$('#library input').oninput = showLibrary;
+$('#library .library-head button').onclick = () => $('#library').close();
+
+$('#photo-upload').onclick = () => !busy && $('#photo-file').click();
+$('#photo-file').onchange = async () => {
+	const [file] = $('#photo-file').files;
+	$('#photo-file').value = '';
+	if (!file || !picture) return;
+	if (file.size > 80_000_000) return toast('That file is too large. Try a JPG version.', true);
+	const url = await new Promise((resolve) => {
+		const reader = new FileReader();
+		reader.onload = () => resolve(reader.result);
+		reader.readAsDataURL(file);
+	});
+	const waiting = picture;
+	// Adding a file can refresh the page, so the change is saved before that is visible.
+	if (!(await send('upload', { name: file.name, data: url.split(',')[1] }, 'Adding photo…'))) return;
+	const { src } = state;
+	await loadLibrary();
+	if (picture !== waiting) return;
+	usePhoto({ src, alt: '' });
+	$('#photo-alt textarea').focus();
+	toast('Photo added. Describe it in a few words, then press Save.');
+};
+
+for (const axis of ['x', 'y']) {
+	range(`photo-${axis}`).oninput = (event) => {
+		picture[axis] = Number(event.target.value);
+		picture.change.focus = `${picture.x}% ${picture.y}%`;
+		picture.el.style.objectPosition = picture.change.focus;
+	};
+}
+for (const button of document.querySelectorAll('[data-shape]')) {
+	button.onclick = () => {
+		const { el, film, change } = picture;
+		const ratio = Number(button.dataset.shape);
+		change.ratio = ratio;
+		film.style.aspectRatio = ratio || el.naturalWidth / el.naturalHeight;
+		showCrop();
+	};
+}
+$('#photo-cancel').onclick = $('#photo-close').onclick = () => closePhoto();
+$('#photo-save').onclick = async () => {
+	if (busy || !picture) return;
+	const { loc, src, photos, change, el } = picture;
+	const alt = $('#photo-alt textarea').value.trim();
+	if (!$('#photo-alt').hidden) {
+		if (!alt) {
+			$('#photo-alt textarea').focus();
+			return toast('Please describe the photo in a few words first.', true);
+		}
+		if (alt !== el.alt) change.alt = alt;
+	}
+	if (!Object.keys(change).length) return closePhoto();
+	if (await send('photo', { page: page.path, loc, src, photos, change })) {
+		closePhoto(false);
+		reload();
+	}
+};
+$('#photo-remove').onclick = async () => {
+	if (busy || !picture) return;
+	const { loc, src, photos } = picture;
+	if (await send('photo', { page: page.path, loc, src, photos, change: { remove: true } })) {
+		closePhoto(false);
+		reload();
+		toast('Removed. Press Undo to bring it back.');
+	}
+};
 
 /* --------------------------------- Moving --------------------------------- */
 

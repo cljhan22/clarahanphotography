@@ -314,41 +314,185 @@ export async function moveSection(root, { loc, direction }) {
 	);
 }
 
-/** Swaps two photos in a gallery. Their places keep their own loading priority. */
-export async function swapPhotos(root, { page, a, b, loc }) {
+/* -------------------------------------------------------------------------- */
+/* Photos                                                                     */
+/* -------------------------------------------------------------------------- */
+
+const MANIFEST = 'src/lib/data/photo-manifest.json';
+const PHOTO = /^\/assets\/images\/[\w/-]+\.(webp|jpe?g|png)$/;
+const FOCUS = /^\d{1,3}(\.\d+)?% \d{1,3}(\.\d+)?%$/;
+
+/** The gallery or slideshow list that holds all of these photos. */
+async function findList(root, { page, loc, photos }) {
 	for (const file of await candidateFiles(root, page, loc)) {
 		if (!file.endsWith('.ts')) continue;
 		const source = await readFile(path.join(root, file), 'utf8');
 		const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
-
-		const lists = [];
+		let found;
 		const visit = (node) => {
 			if (ts.isArrayLiteralExpression(node)) {
-				const photos = node.elements.filter(ts.isObjectLiteralExpression).map((object) => {
+				const items = node.elements.filter(ts.isObjectLiteralExpression).map((object) => {
 					const fields = {};
 					for (const property of object.properties) {
-						if (property.initializer) fields[property.name.text] = property.initializer;
+						if (property.initializer) fields[property.name.text] = property;
 					}
-					return fields;
+					return { object, fields, src: fields.src?.initializer.text };
 				});
-				const pair = [a, b].map((src) => photos.find((photo) => photo.src?.text === src));
-				if (pair[0] && pair[1]) lists.push(pair);
+				if (photos.every((src) => items.some((item) => item.src === src))) {
+					found ??= { file, source, tree, items };
+				}
 			}
 			ts.forEachChild(node, visit);
 		};
 		visit(tree);
-		if (!lists.length) continue;
-
-		const [one, two] = lists[0];
-		const edits = [];
-		for (const key of ['src', 'alt', 'width', 'height']) {
-			if (!one[key] || !two[key]) continue;
-			edits.push([one[key], two[key].getText(tree)], [two[key], one[key].getText(tree)]);
-		}
-		edits.sort((x, y) => y[0].pos - x[0].pos);
-		let result = source;
-		for (const [node, text] of edits) result = splice(result, node.getStart(tree), node.end, text);
-		return checked(file, result);
+		if (found) return found;
 	}
-	throw new EditError('Photos can only be swapped within the same gallery.');
+	return null;
+}
+
+/** Rewrites one photo's settings. A value of `undefined` removes that setting. */
+function withFields({ source, tree }, { object, fields }, values) {
+	const kept = object.properties
+		.filter((property) => !(property.name.text in values))
+		.map((property) => [property.name.text, property.getText(tree)]);
+	const lines = new Map(object.properties.map((property) => [property.name.text, null]));
+	for (const [key, text] of kept) lines.set(key, text);
+	for (const [key, value] of Object.entries(values)) {
+		if (value === undefined) lines.delete(key);
+		else lines.set(key, `${key}: ${typeof value === 'string' ? quote(value) : value}`);
+	}
+	const start = fields.src.getStart(tree);
+	const indent = source.slice(source.lastIndexOf('\n', start) + 1, start);
+	return `{\n${[...lines.values()].map((line) => indent + line).join(',\n')}\n${indent.slice(1)}}`;
+}
+
+const literalValue = (property) => {
+	const node = property?.initializer;
+	if (!node) return undefined;
+	return ts.isStringLiteralLike(node) ? node.text : Number(node.getText());
+};
+
+/**
+ * Swaps two photos in a gallery. Each place keeps its shape and loading
+ * priority; everything that describes the photo moves with it.
+ */
+export async function swapPhotos(root, { page, a, b, loc }) {
+	const list = await findList(root, { page, loc, photos: [a, b] });
+	if (!list) throw new EditError('Photos can only be swapped within the same gallery.');
+	const [one, two] = [a, b].map((src) => list.items.find((item) => item.src === src));
+	const describes = ['src', 'alt', 'width', 'height', 'caption', 'href', 'focus'];
+	const valuesOf = (item) =>
+		Object.fromEntries(describes.map((key) => [key, literalValue(item.fields[key])]));
+	const edits = [
+		[one.object, withFields(list, one, valuesOf(two))],
+		[two.object, withFields(list, two, valuesOf(one))]
+	].sort((x, y) => y[0].pos - x[0].pos);
+	let result = list.source;
+	for (const [node, text] of edits) {
+		result = splice(result, node.getStart(list.tree), node.end, text);
+	}
+	return checked(list.file, result);
+}
+
+/**
+ * Changes one photo: which photo it is, its description, its crop or its shape.
+ * `photos` lists the gallery or slideshow it belongs to, if any.
+ */
+export async function editPhoto(root, { page, loc, src, photos, change }) {
+	const { remove } = change;
+	if (change.src && !PHOTO.test(change.src)) throw new Error('Bad photo');
+	if (change.focus && !FOCUS.test(change.focus)) throw new Error('Bad crop');
+	if (change.ratio && !(change.ratio >= 0.4 && change.ratio <= 3)) throw new Error('Bad shape');
+	const swapped = change.src && change.src !== src;
+
+	if (photos) {
+		const list = await findList(root, { page, loc, photos });
+		const item = list?.items.find((candidate) => candidate.src === src);
+		if (!item) throw new EditError('The page changed since it was loaded. Please try that again.');
+
+		if (remove) {
+			if (list.items.length < 2) throw new EditError('This is the only photo here.');
+			const all = item.object.parent.elements;
+			const i = all.indexOf(item.object);
+			const [start, end] =
+				i + 1 < all.length
+					? [item.object.getStart(list.tree), all[i + 1].getStart(list.tree)]
+					: [all[i - 1].end, item.object.end];
+			return checked(list.file, splice(list.source, start, end, ''));
+		}
+
+		if (swapped && list.items.some((candidate) => candidate.src === change.src)) {
+			throw new EditError('That photo is already here. Use Move things to swap two photos.');
+		}
+		const values = {};
+		for (const key of ['src', 'alt', 'focus']) if (change[key]) values[key] = change[key];
+		if ('ratio' in change) values.ratio = change.ratio || undefined;
+		if (swapped) {
+			if (item.fields.width) {
+				const manifest = JSON.parse(await readFile(path.join(root, MANIFEST), 'utf8'));
+				const id = change.src.replace('/assets/images/', '').replace(/\.\w+$/, '');
+				values.width = manifest[id]?.width;
+				values.height = manifest[id]?.height;
+			}
+			// A couple's name must not stay under someone else's photo.
+			const set = (name) => name.match(/couples\/([a-z]+)-/)?.[1];
+			if (item.fields.caption && set(src) !== set(change.src)) {
+				values.caption = values.href = undefined;
+			}
+		}
+		const { object } = item;
+		const text = withFields(list, item, values);
+		return checked(list.file, splice(list.source, object.getStart(list.tree), object.end, text));
+	}
+
+	const { source, node } = await findTag(root, loc);
+	const banner = node.name === 'CtaBanner';
+	const named = (name) => node.attributes.find((attribute) => attribute.name === name);
+	const edits = [];
+	const set = (name, value) => {
+		const attribute = named(name);
+		const text = `${name}="${escapeText(value).replaceAll('"', '&quot;')}"`;
+		const end = node.start + 1 + node.name.length;
+		edits.push(attribute ? [attribute.start, attribute.end, text] : [end, end, ` ${text}`]);
+	};
+	const current = named(banner ? 'image' : 'src');
+	if (!banner && current?.value?.[0]?.data !== src) {
+		throw new EditError("This photo is part of the page design, so it can't be changed here.");
+	}
+	if (swapped) set(banner ? 'image' : 'src', change.src);
+	// An empty description marks a background photo, which stays that way.
+	if (change.alt && named('alt')?.value?.[0]?.data) set('alt', change.alt);
+	if (change.focus) {
+		if (node.name === 'ResponsivePhoto') set('style', `object-position: ${change.focus}`);
+		else set('focus', change.focus);
+	}
+	if (!edits.length) return {};
+	edits.sort((x, y) => y[0] - x[0]);
+	let result = source;
+	for (const edit of edits) result = splice(result, ...edit);
+	return checked(loc.file, result);
+}
+
+/** Every photo that can be chosen, with its description where one is known. */
+export async function photoLibrary(root) {
+	const manifest = JSON.parse(await readFile(path.join(root, MANIFEST), 'utf8'));
+	const known = {};
+	for (const name of await readdir(path.join(root, 'src'), { recursive: true })) {
+		if (!/\.(svelte|ts)$/.test(name)) continue;
+		const source = await readFile(path.join(root, 'src', name), 'utf8');
+		const pairs = source.matchAll(/\bsrc[:=]\s*['"]([^'"]+)['"],?\s*alt[:=]\s*(['"])(.*?)\2/g);
+		for (const [, src, , alt] of pairs) if (alt) known[src] ??= alt.replaceAll("\\'", "'");
+	}
+	const files = await readdir(path.join(root, 'static/assets/images'), { recursive: true });
+	return files
+		.map((name) => name.replaceAll(path.sep, '/'))
+		// Template leftovers, footer thumbnails and a photo that isn't Clara's.
+		.filter((name) => manifest[name.replace(/\.\w+$/, '')])
+		.filter((name) => !/^footer\/|placeholder|about\/tab-inspiration/.test(name))
+		.sort((a, b) => b.startsWith('uploads/') - a.startsWith('uploads/') || a.localeCompare(b))
+		.map((name) => {
+			const { width, height } = manifest[name.replace(/\.\w+$/, '')];
+			const src = `/assets/images/${name}`;
+			return { src, width, height, alt: known[src] ?? '' };
+		});
 }

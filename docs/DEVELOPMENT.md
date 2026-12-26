@@ -20,9 +20,11 @@ npm run preview   # serve the build locally
 - `src/routes/[couple]/`: shared template for the couple galleries.
 - `src/lib/data/couples/`: photos, captions and SEO for each couple.
 - `src/lib/data/site.ts`: navigation links, email, Instagram.
-- `src/lib/components/`: header, footer, slideshow, parallax banner, masonry, lightbox, tabs.
+- `src/lib/components/`: header, footer, slideshow, closing banner, masonry, lightbox, tabs.
 - `src/lib/styles/`: site stylesheet and font declarations.
 - `static/`: images, fonts, `robots.txt`, `sitemap.xml`.
+- `src/routes/wall.ts`: the homepage photo wall, in order, with each photo's crop.
+- `archive/`: sections taken off the site, with steps for putting them back.
 - `original-site/`: the earlier plain HTML version, kept for reference. The SvelteKit site does not use it.
 
 ## Adding a couple gallery
@@ -46,10 +48,11 @@ Every push to `main` builds the site and publishes it to GitHub Pages (`.github/
 ## Website editor
 
 Double-click `Edit Website.command`, or run `npm run edit`. It opens the site at `/editor/` in the
-development server, where text is edited in place and things are dragged around.
+development server, where text and photos are edited in place and things are dragged around.
 
 - `editor/plugin.js` is a Vite plugin with `apply: 'serve'`, so the editor is never in the built site.
 - `editor/source.js` writes edits straight into the Svelte and data files under `src/`.
+- New photos are saved in `static/assets/images/uploads/`.
 - Dragged positions are saved in `src/lib/styles/moves.css`, separately for computer and phone, and
   matched to elements by their `data-move` attribute.
 - Publish type-checks the site, commits `src/` and `static/`, and pushes to `main`.

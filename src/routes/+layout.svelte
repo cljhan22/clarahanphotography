@@ -11,11 +11,8 @@
 
 	let { children }: LayoutProps = $props();
 
-	let menuOpen = $state(false);
-	let navOpen = $state(false);
-
 	$effect(() => {
-		document.body.classList.toggle('no-scroll', menuOpen || lightbox.open);
+		document.body.classList.toggle('no-scroll', lightbox.open);
 	});
 
 	// The stylesheet sets `scroll-behavior: smooth`; page changes should jump
@@ -26,13 +23,11 @@
 
 	afterNavigate(() => {
 		document.documentElement.style.scrollBehavior = '';
-		menuOpen = false;
-		navOpen = false;
 		closeLightbox();
 	});
 </script>
 
-<SiteHeader bind:menuOpen bind:navOpen />
+<SiteHeader />
 
 <main>
 	{@render children()}

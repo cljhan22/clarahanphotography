@@ -25,7 +25,7 @@
 			<h1 class="article-title">
 				Mordecai &amp; Jessica: A Golden Hour Engagement Session at Mori Point, Pacifica
 			</h1>
-			<p class="t-sub article-lead">
+			<p class="lead">
 				A warm, windswept afternoon along the Pacifica bluffs—plus everything to know about Mori
 				Point's location, neighborhood street parking, and the walk to the trail.
 			</p>
@@ -361,7 +361,7 @@
 
 	<!-- FAQ Section -->
 	<section class="band article-faq" aria-labelledby="mori-point-faq-heading">
-		<h2 id="mori-point-faq-heading" class="t-heading">Mori Point Engagement Photo FAQs</h2>
+		<h2 id="mori-point-faq-heading" class="heading">Mori Point Engagement Photo FAQs</h2>
 		<div class="faq-list">
 			{#each faqs as { question, answer }, i (question)}
 				<details class="faq-item" open={i === 0}>
@@ -376,14 +376,13 @@
 	<nav class="article-footer-nav" aria-label="Post navigation">
 		<a class="editorial-inline-link" href="/blogs/">&larr; Back to All Blogs</a>
 		<div class="article-footer-actions">
-			<a class="btn btn-primary" href="/mordecai-jessica/">View Full Gallery</a>
-			<a class="btn btn-primary" href="/contact/">Book Your Session</a>
+			<a class="btn" href="/mordecai-jessica/">View Full Gallery</a>
+			<a class="btn" href="/contact/">Book Your Session</a>
 		</div>
 	</nav>
 </article>
 
 <!-- Intentional Storytelling CTA -->
 <CtaBanner
-	class="couple-cta"
 	text="If you're drawn to the idea of experiencing your day fully relaxed and present, I'd love to be part of such a special celebration. Let's connect."
 />

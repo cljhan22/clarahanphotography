@@ -1,25 +1,32 @@
+<!-- Three columns of photos. Each photo hangs in whichever column is shortest so far. -->
 <script lang="ts">
+	import { photoSources } from '#lib/photos.ts';
 	import type { Photo } from '#lib/types.ts';
 	import PhotoButton from './PhotoButton.svelte';
 
-	interface Props {
-		photos: Photo[];
-		/** Indexes into `photos` for each column, top to bottom. */
-		columns: number[][];
-	}
+	let { photos }: { photos: Photo[] } = $props();
 
-	let { photos, columns }: Props = $props();
+	const GAP = 0.2;
 
-	const sizes = $derived(
-		columns.length === 2 ? '(max-width: 768px) 46vw, 370px' : '(max-width: 768px) 30vw, 328px'
-	);
+	const columns = $derived.by(() => {
+		const result: number[][] = [[], [], []];
+		const heights = [0, 0, 0];
+		for (const [i, photo] of photos.entries()) {
+			const size = photoSources(photo.src);
+			const shortest = heights.indexOf(Math.min(...heights));
+			result[shortest].push(i);
+			heights[shortest] +=
+				GAP + 1 / (photo.ratio ?? (size ? size.width / size.height : 2 / 3)) + (photo.caption ? 0.1 : 0);
+		}
+		return result;
+	});
 </script>
 
-<div class="masonry-{columns.length}col">
+<div class="masonry-3col">
 	{#each columns as column, i (i)}
 		<div class="masonry-col">
 			{#each column as index (index)}
-				<PhotoButton {photos} {index} {sizes} />
+				<PhotoButton {photos} {index} />
 			{/each}
 		</div>
 	{/each}
