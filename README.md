@@ -1,40 +1,43 @@
-# Clara Han Photography — Local Reproduction
+<div align="center">
 
-A clean, purely local HTML5, CSS3, and vanilla JavaScript reproduction of `clarahanphotography.com`. All 141 images and 18 web font files (`Cormorant Garamond`, `Amiri`, and `DM Sans`) are stored locally with zero external runtime CDN dependencies.
+<h1>Clara Han Photography</h1>
 
-## Running Locally
+<p><em>A refined perspective on modern romance and timeless storytelling</em></p>
 
-Option 1 — Local static server (recommended):
+<a href="https://clarahanphotography.com"><img src=".github/preview.jpg" alt="Homepage of Clara Han Photography" width="100%"></a>
 
-```bash
-python3 -m http.server 8000
-```
+<br><br>
 
-Then open `http://localhost:8000/`.
+<p>Natural, timeless photographs of couples, engagements, and graduates.<br>Based in South San Francisco, and available throughout California.</p>
 
-Option 2 — Open directly from disk:
+<p>
+<a href="https://clarahanphotography.com">Website</a> &nbsp;·&nbsp;
+<a href="https://www.instagram.com/clarahanphotography/">Instagram</a> &nbsp;·&nbsp;
+<a href="mailto:claraahan@gmail.com">Email</a>
+</p>
 
-Open `index.html` directly in any modern browser. All internal navigation and asset references use relative paths so the site works offline via both HTTP and `file://`.
+<br>
 
-## Structure
+<h2>Selected Stories</h2>
 
-- `index.html` — Home page
-- `about/index.html` — About page (travel collage, 3-tab bio switcher, portfolio preview)
-- `services/index.html` — Services page (collections, next steps, 3-step process)
-- `portfolio/index.html` — Portfolio page (featured stories, Graduates/Couples tabbed masonry galleries + lightbox)
-- `blogs/index.html` — Blog hub page featuring Bay Area engagement stories and California location guides
-- `blogs/mordecai-jessica-mori-point-engagement/index.html` — Full Mori Point, Pacifica engagement session story + neighborhood parking & trail walk guide
-- `contact/index.html` — Contact page (3 inquiry tabs + local validation & confirmation state)
-- `mordecai-jessica/index.html`, `anna-adam/index.html`, `steve-nikki/index.html`, `rebecca-william/index.html` — Couple gallery pages with 3-column masonry + lightbox
-- `sitemap.xml`, `robots.txt` — XML sitemap (with image entries) and crawler directives for search engine indexing
-- `css/fonts.css`, `css/styles.css` — Local `@font-face` declarations and responsive stylesheet
-- `js/site.js` — Header navigation, mobile pop-out menu, crossfading slideshows, tabs, lightbox, scroll parallax, and inquiry form handling
-- `assets/images/` & `assets/fonts/` — Local offline image and font assets
-# clarahanphotography
-# clarahanphotography
-# clarahanphotography
-# clarahanphotography
-# clarahanphotography
-# clarahanphotography
-# clarahanphotography
-# clarahanphotography
+<table>
+<tr>
+<td align="center" width="33%"><img src="sveltekit/static/assets/images/portfolio/featured-anna-adam.webp" alt="Anna and Adam at golden hour in La Jolla" width="100%"><br><strong>Anna &amp; Adam</strong><br><em>Gliderport, La Jolla</em></td>
+<td align="center" width="33%"><img src="sveltekit/static/assets/images/portfolio/featured-mordecai-jessica.webp" alt="Mordecai and Jessica at Mori Point, Pacifica" width="100%"><br><strong>Mordecai &amp; Jessica</strong><br><em>Mori Point, Pacifica</em></td>
+<td align="center" width="33%"><img src="sveltekit/static/assets/images/portfolio/featured-nikki-steve.webp" alt="Nikki and Steve at The Perry House, Monterey" width="100%"><br><strong>Nikki &amp; Steve</strong><br><em>The Perry House, Monterey</em></td>
+</tr>
+</table>
+
+<br>
+
+<p><em>“My hope through photography is to allow you to revisit these moments for years to come.”</em></p>
+
+<br>
+
+<sub>Built with SvelteKit. To view it locally, run <code>npm install</code> and <code>npm run dev</code> inside <code>sveltekit</code>.</sub>
+
+<br><br>
+
+<sub>© 2026 Clara Han Photography. All photographs are the property of the artist.</sub>
+
+</div>
