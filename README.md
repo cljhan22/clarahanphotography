@@ -22,9 +22,9 @@
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="sveltekit/static/assets/images/portfolio/featured-anna-adam.webp" alt="Anna and Adam at golden hour in La Jolla" width="100%"><br><strong>Anna &amp; Adam</strong><br><em>Gliderport, La Jolla</em></td>
-<td align="center" width="33%"><img src="sveltekit/static/assets/images/portfolio/featured-mordecai-jessica.webp" alt="Mordecai and Jessica at Mori Point, Pacifica" width="100%"><br><strong>Mordecai &amp; Jessica</strong><br><em>Mori Point, Pacifica</em></td>
-<td align="center" width="33%"><img src="sveltekit/static/assets/images/portfolio/featured-nikki-steve.webp" alt="Nikki and Steve at The Perry House, Monterey" width="100%"><br><strong>Nikki &amp; Steve</strong><br><em>The Perry House, Monterey</em></td>
+<td align="center" width="33%"><img src="static/assets/images/portfolio/featured-anna-adam.webp" alt="Anna and Adam at golden hour in La Jolla" width="100%"><br><strong>Anna &amp; Adam</strong><br><em>Gliderport, La Jolla</em></td>
+<td align="center" width="33%"><img src="static/assets/images/portfolio/featured-mordecai-jessica.webp" alt="Mordecai and Jessica at Mori Point, Pacifica" width="100%"><br><strong>Mordecai &amp; Jessica</strong><br><em>Mori Point, Pacifica</em></td>
+<td align="center" width="33%"><img src="static/assets/images/portfolio/featured-nikki-steve.webp" alt="Nikki and Steve at The Perry House, Monterey" width="100%"><br><strong>Nikki &amp; Steve</strong><br><em>The Perry House, Monterey</em></td>
 </tr>
 </table>
 
@@ -34,7 +34,7 @@
 
 <br>
 
-<sub>Built with SvelteKit. To view it locally, run <code>npm install</code> and <code>npm run dev</code> inside <code>sveltekit</code>.</sub>
+<sub>Built with SvelteKit. To view it locally, run <code>npm install</code> and <code>npm run dev</code>.</sub>
 
 <br><br>
 

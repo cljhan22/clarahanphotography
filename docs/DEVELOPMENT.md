@@ -1,4 +1,4 @@
-# Clara Han Photography (SvelteKit)
+# Development notes
 
 SvelteKit version of `clarahanphotography.com`. Every page is prerendered to static HTML.
 
@@ -23,6 +23,7 @@ npm run preview   # serve the build locally
 - `src/lib/components/`: header, footer, slideshow, parallax banner, masonry, lightbox, tabs.
 - `src/lib/styles/`: site stylesheet and font declarations.
 - `static/`: images, fonts, `robots.txt`, `sitemap.xml`.
+- `original-site/`: the earlier plain HTML version, kept for reference. The SvelteKit site does not use it.
 
 ## Adding a couple gallery
 
@@ -33,3 +34,7 @@ npm run preview   # serve the build locally
 ## Contact form
 
 The form validates and shows a thank-you message but **does not send inquiries anywhere**, same as the original. Connect it in `src/routes/contact/+page.svelte`.
+
+## Publishing
+
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`). In the repository settings, Pages > Source must be set to "GitHub Actions".
