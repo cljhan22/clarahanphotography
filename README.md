@@ -31,3 +31,4 @@ Open `index.html` directly in any modern browser. All internal navigation and as
 - `js/site.js` — Header navigation, mobile pop-out menu, crossfading slideshows, tabs, lightbox, scroll parallax, and inquiry form handling
 - `assets/images/` & `assets/fonts/` — Local offline image and font assets
 # clarahanphotography
+# clarahanphotography
