@@ -1,56 +1,35 @@
-# sv
+# Clara Han Photography (SvelteKit)
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+SvelteKit version of `clarahanphotography.com`. Every page is prerendered to static HTML.
 
-## Creating a project
+## Commands
 
-If you're seeing this, you've probably already done this step. Congrats!
+Requires Node 22.17 or newer.
 
-```sh
-# create a new project
-npx sv create my-app
+```bash
+npm install
+npm run dev       # local development at http://localhost:5173
+npm run check     # type-check
+npm run build     # static site in build/
+npm run preview   # serve the build locally
 ```
 
-To recreate this project with the same configuration:
+## Where things live
 
-```sh
-# recreate this project
-npx sv@1.12.1 create --template minimal --types ts --no-add-ons --install npm sveltekit
-```
+- `src/routes/`: one folder per page. Page text is in `+page.svelte`; titles, descriptions and structured data are in `seo.ts`.
+- `src/routes/[couple]/`: shared template for the couple galleries.
+- `src/lib/data/couples/`: photos, captions and SEO for each couple.
+- `src/lib/data/site.ts`: navigation links, email, Instagram.
+- `src/lib/components/`: header, footer, slideshow, parallax banner, masonry, lightbox, tabs.
+- `src/lib/styles/`: site stylesheet and font declarations.
+- `static/`: images, fonts, `robots.txt`, `sitemap.xml`.
 
-## Adding features
+## Adding a couple gallery
 
-Add features to your project with `sv add`:
+1. Put the photos in `static/assets/images/couples/`.
+2. Copy a file in `src/lib/data/couples/`, edit it, and register it in `index.ts`.
+3. Link to it from the portfolio page and add it to `static/sitemap.xml`.
 
-```sh
-npx sv add
-```
+## Contact form
 
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+The form validates and shows a thank-you message but **does not send inquiries anywhere**, same as the original. Connect it in `src/routes/contact/+page.svelte`.

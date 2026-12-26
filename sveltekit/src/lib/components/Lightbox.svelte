@@ -4,9 +4,11 @@
 	let closeButton: HTMLButtonElement;
 	const photo = $derived(lightbox.photos[lightbox.index]);
 
-	$effect(() => {
-		if (lightbox.open) closeButton.focus();
-	});
+	// The overlay is `visibility: hidden` until its fade starts, and hidden elements
+	// can't take focus, so wait for the fade to finish.
+	function ontransitionend(event: TransitionEvent) {
+		if (lightbox.open && event.target === event.currentTarget) closeButton.focus();
+	}
 
 	function onkeydown(event: KeyboardEvent) {
 		if (!lightbox.open) return;
@@ -26,6 +28,7 @@
 	aria-modal="true"
 	aria-label="Image gallery viewer"
 	tabindex="-1"
+	{ontransitionend}
 	onclick={(event) => {
 		if (event.target === event.currentTarget) closeLightbox();
 	}}
