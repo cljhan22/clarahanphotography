@@ -30,3 +30,4 @@ Open `index.html` directly in any modern browser. All internal navigation and as
 - `css/fonts.css`, `css/styles.css` — Local `@font-face` declarations and responsive stylesheet
 - `js/site.js` — Header navigation, mobile pop-out menu, crossfading slideshows, tabs, lightbox, scroll parallax, and inquiry form handling
 - `assets/images/` & `assets/fonts/` — Local offline image and font assets
+# clarahanphotography
