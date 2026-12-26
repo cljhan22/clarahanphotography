@@ -13,12 +13,12 @@
 
 <!-- Opening -->
 <section class="home-hero">
-	<Slideshow class="home-hero-left" {slides} sizes="(max-width: 768px) 100vw, 45vw" />
+	<Slideshow class="home-hero-left" {slides} sizes="(max-width: 768px) 80vw, 45vw" />
 	<div class="home-hero-right">
 		<ResponsivePhoto
 			src="/assets/images/home/hero-right.webp"
 			alt="Hands resting on a satin wedding dress, in black and white"
-			sizes="(max-width: 768px) 100vw, 45vw"
+			sizes="(max-width: 768px) 80vw, 45vw"
 			priority
 		/>
 	</div>
