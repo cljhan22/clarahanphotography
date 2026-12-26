@@ -1,7 +1,9 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
 	import TabBar from '#lib/components/TabBar.svelte';
+	import { EMAIL } from '#lib/data/site.ts';
 	import { seo } from './seo.ts';
+	import { sendInquiry } from './send-inquiry.ts';
 
 	const tabs = [
 		{ id: 'wedding', label: 'I. Wedding Inquiry' },
@@ -13,12 +15,12 @@
 
 	let form: HTMLFormElement;
 	let submitted = $state(false);
+	let sending = $state(false);
 	let error = $state('');
 
-	// NOTE: nothing is sent anywhere yet. This validates and shows the thank-you
-	// message only; connect a form service or email endpoint here.
-	function onsubmit(event: SubmitEvent) {
+	async function onsubmit(event: SubmitEvent) {
 		event.preventDefault();
+		if (sending) return;
 
 		const data = new FormData(form);
 		const name = String(data.get('fullName') ?? '').trim();
@@ -30,7 +32,12 @@
 		}
 
 		error = '';
-		submitted = true;
+		sending = true;
+		const sent = await sendInquiry(data);
+		sending = false;
+
+		if (sent) submitted = true;
+		else error = `Sorry, your inquiry couldn't be sent. Please try again, or email me at ${EMAIL}.`;
 	}
 
 	function reset() {
@@ -60,6 +67,15 @@
 		style:display={submitted ? 'none' : undefined}
 	>
 		<input type="hidden" name="inquiryType" value={inquiryType} />
+		<!-- Spam trap: people never see this, but bots tick it. -->
+		<input
+			type="checkbox"
+			name="botcheck"
+			style="display: none"
+			tabindex="-1"
+			autocomplete="off"
+			aria-hidden="true"
+		/>
 
 		<label class="sr-only" for="fullName">Full Name</label>
 		<input
@@ -121,7 +137,9 @@
 		<p class={['contact-error', error && 'is-visible']} role="alert">{error}</p>
 
 		<div class="contact-submit-wrap">
-			<button type="submit" class="btn btn-primary contact-submit">Let's Connect</button>
+			<button type="submit" class="btn btn-primary contact-submit" aria-disabled={sending}>
+				{sending ? 'Sending…' : "Let's Connect"}
+			</button>
 		</div>
 	</form>
 

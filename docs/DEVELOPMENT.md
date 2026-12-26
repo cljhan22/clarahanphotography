@@ -33,7 +33,7 @@ npm run preview   # serve the build locally
 
 ## Contact form
 
-The form validates and shows a thank-you message but **does not send inquiries anywhere**, same as the original. Connect it in `src/routes/contact/+page.svelte`.
+Inquiries are emailed through [Web3Forms](https://web3forms.com). The access key is in `src/routes/contact/send-inquiry.ts`; it is meant to be public. To change which inbox receives inquiries, create a new key with that address and replace it there.
 
 ## Publishing
 
