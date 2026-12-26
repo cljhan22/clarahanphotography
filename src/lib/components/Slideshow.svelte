@@ -9,9 +9,11 @@
 		sizes: string;
 		interval?: number;
 		class?: string;
+		/** Set by the website editor when this is dragged. */
+		'data-move'?: string;
 	}
 
-	let { slides, sizes, interval = 4000, class: className }: Props = $props();
+	let { slides, sizes, interval = 4000, class: className, ...rest }: Props = $props();
 	let active = $state(0);
 
 	$effect(() => {
@@ -23,7 +25,7 @@
 	});
 </script>
 
-<div class={[className, 'slideshow']}>
+<div {...rest} class={[className, 'slideshow']}>
 	{#each slides as slide, i (slide.src)}
 		<ResponsivePhoto
 			class={['slide', i === active && 'is-active']}

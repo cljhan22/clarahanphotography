@@ -10,6 +10,8 @@
 		"images": "node scripts/optimize-images.js",
 		"predev": "npm run images",
 		"dev": "vite dev",
+		"preedit": "npm run images",
+		"edit": "vite dev --open /editor/",
 		"prebuild": "npm run images",
 		"build": "vite build",
 		"preview": "vite preview",

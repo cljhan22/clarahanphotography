@@ -4,12 +4,14 @@
 		active: Id;
 		label: string;
 		class: string;
+		/** Set by the website editor when this is dragged. */
+		'data-move'?: string;
 	}
 
-	let { tabs, active = $bindable(), label, class: className }: Props = $props();
+	let { tabs, active = $bindable(), label, class: className, ...rest }: Props = $props();
 </script>
 
-<div class={className} role="tablist" aria-label={label}>
+<div {...rest} class={className} role="tablist" aria-label={label}>
 	{#each tabs as tab (tab.id)}
 		<button
 			type="button"

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>Edit your website</title>
+		<link rel="icon" href="/assets/images/ui/favicon.png" />
+		<link rel="stylesheet" href="/editor/editor.css" />
+	</head>
+	<body>
+		<header>
+			<label class="page">Page <select id="page"></select></label>
+
+			<div class="group" role="group" aria-label="What to do">
+				<button data-mode="text" aria-pressed="true">Edit text</button>
+				<button data-mode="move" aria-pressed="false">Move things</button>
+				<button data-mode="browse" aria-pressed="false">Preview</button>
+			</div>
+
+			<div class="group" role="group" aria-label="Screen">
+				<button data-screen="computer" aria-pressed="true">Computer</button>
+				<button data-screen="phone" aria-pressed="false">Phone</button>
+			</div>
+
+			<div class="group" role="group" aria-label="History">
+				<button id="undo" disabled>Undo</button>
+				<button id="redo" disabled>Redo</button>
+			</div>
+
+			<span id="state" role="status"></span>
+			<button id="publish" class="primary" disabled>Publish</button>
+		</header>
+
+		<p id="hint"></p>
+		<main id="stage"><iframe id="site" title="Your website"></iframe></main>
+		<div id="toast" role="alert" hidden></div>
+
+		<dialog id="confirm">
+			<h2>Publish your changes?</h2>
+			<p>Everything you've changed will go on your live website, where anyone can see it.</p>
+			<form method="dialog">
+				<button value="cancel">Not yet</button>
+				<button value="publish" class="primary">Publish</button>
+			</form>
+		</dialog>
+
+		<script type="module" src="/editor/editor.js"></script>
+	</body>
+</html>

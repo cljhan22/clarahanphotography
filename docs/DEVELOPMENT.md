@@ -42,3 +42,14 @@ Inquiries are emailed through [Web3Forms](https://web3forms.com). The access key
 ## Publishing
 
 Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`). In the repository settings, Pages > Source must be set to "GitHub Actions".
+
+## Website editor
+
+Double-click `Edit Website.command`, or run `npm run edit`. It opens the site at `/editor/` in the
+development server, where text is edited in place and things are dragged around.
+
+- `editor/plugin.js` is a Vite plugin with `apply: 'serve'`, so the editor is never in the built site.
+- `editor/source.js` writes edits straight into the Svelte and data files under `src/`.
+- Dragged positions are saved in `src/lib/styles/moves.css`, separately for computer and phone, and
+  matched to elements by their `data-move` attribute.
+- Publish type-checks the site, commits `src/` and `static/`, and pushes to `main`.

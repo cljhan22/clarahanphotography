@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '#lib/styles/fonts.css';
 	import '#lib/styles/styles.css';
+	import '#lib/styles/moves.css';
 	import { afterNavigate, onNavigate } from '$app/navigation';
 	import Lightbox from '#lib/components/Lightbox.svelte';
 	import SiteFooter from '#lib/components/SiteFooter.svelte';
