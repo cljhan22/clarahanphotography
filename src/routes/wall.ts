@@ -12,7 +12,9 @@ export const wall: Photo[] = [
 	},
 	{
 		src: '/assets/images/home/triptych-right.webp',
-		alt: 'Bride and groom hand in hand on a garden path between tall cypress trees'
+		alt: 'Clara and AJ hand in hand on a garden path between tall cypress trees',
+		caption: 'Clara & AJ, Montalvo Arts Center',
+		href: '/clara-aj/'
 	},
 	{
 		src: '/assets/images/couples/rw-01.webp',
