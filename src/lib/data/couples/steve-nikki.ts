@@ -6,112 +6,112 @@ export const steveNikki: Couple = {
 	photos: [
 		{
 			src: '/assets/images/couples/sn-00.webp',
-			alt: 'Nikki and Steve wedding welcome sign inside the historic Perry House in Monterey',
+			alt: 'Hand-lettered Nikki and Steve welcome sign inside The Perry House in Monterey',
 			width: 1200,
 			height: 1773,
 			priority: true
 		},
 		{
 			src: '/assets/images/couples/sn-01.webp',
-			alt: 'Nikki and Steve wedding celebration details at The Perry House in Monterey 2',
+			alt: 'Nikki and Steve walking back up the aisle hand in hand after their garden wedding ceremony',
 			width: 1200,
 			height: 1800,
 			priority: true
 		},
 		{
 			src: '/assets/images/couples/sn-02.webp',
-			alt: 'Nikki and Steve wedding day highlights at The Perry House in Monterey 3',
+			alt: 'Nikki and Steve leaning together on the white porch of The Perry House, Monterey',
 			width: 1200,
 			height: 1765,
 			priority: true
 		},
 		{
 			src: '/assets/images/couples/sn-03.webp',
-			alt: 'Editorial Monterey Bay wedding photography of Nikki and Steve 4',
+			alt: 'Nikki arriving at the wedding arch as guests stand in the string-lit garden of The Perry House',
 			width: 1200,
 			height: 1800
 		},
 		{
 			src: '/assets/images/couples/sn-04.webp',
-			alt: 'Nikki and Steve wedding portrait at The Perry House in Monterey Bay 5',
+			alt: 'Nikki walking down the porch steps on her father’s arm at The Perry House in Monterey',
 			width: 1200,
 			height: 1869
 		},
 		{
 			src: '/assets/images/couples/sn-05.webp',
-			alt: 'Nikki and Steve timeless wedding portrait in Monterey Bay 6',
+			alt: 'Nikki and Steve holding hands during their outdoor wedding ceremony in Monterey',
 			width: 1200,
 			height: 1800
 		},
 		{
 			src: '/assets/images/couples/sn-06.webp',
-			alt: 'Nikki and Steve sharing a joyful moment during their Perry House wedding 7',
+			alt: 'Wedding reception tables with white linen, blue napkins and pink flowers at The Perry House',
 			width: 1200,
 			height: 1800
 		},
 		{
 			src: '/assets/images/couples/sn-07.webp',
-			alt: 'Wedding ceremony and celebration moments for Nikki and Steve in Monterey 8',
+			alt: 'Nikki and Steve with family in front of The Perry House in Monterey',
 			width: 1200,
 			height: 1735
 		},
 		{
 			src: '/assets/images/couples/sn-08.webp',
-			alt: 'Candid wedding moment of Nikki and Steve in Monterey, California 9',
+			alt: 'Nikki and Steve exchanging vows under a white floral arch in front of their wedding guests',
 			width: 1200,
 			height: 1800
 		},
 		{
 			src: '/assets/images/couples/sn-09.webp',
-			alt: 'Historic Perry House wedding photography of Nikki and Steve 10',
+			alt: 'Nikki and Steve laughing together in the garden under a blue Monterey sky',
 			width: 1200,
 			height: 1802
 		},
 		{
 			src: '/assets/images/couples/sn-10.webp',
-			alt: 'Romantic wedding portrait of Nikki and Steve in Monterey, California 11',
+			alt: 'Nikki and Steve beside the bay windows of the historic Perry House on their wedding day',
 			width: 1200,
 			height: 1800
 		},
 		{
 			src: '/assets/images/couples/sn-11.webp',
-			alt: 'Intimate Monterey wedding celebration of Nikki and Steve 12',
+			alt: 'Newlyweds Nikki and Steve smiling at each other after their Monterey wedding ceremony',
 			width: 1200,
 			height: 1823
 		},
 		{
 			src: '/assets/images/couples/sn-12.webp',
-			alt: 'Natural light wedding portrait of Nikki and Steve in Monterey, CA 13',
+			alt: 'Nikki sharing a laugh with a loved one in a sunlit room on her wedding day',
 			width: 1200,
 			height: 1800
 		},
 		{
 			src: '/assets/images/couples/sn-13.webp',
-			alt: 'Intimate dinner and celebration at The Perry House for Nikki and Steve 14',
+			alt: 'Steve in a black tuxedo beside a tall window at The Perry House',
 			width: 1200,
 			height: 1800
 		},
 		{
 			src: '/assets/images/couples/sn-14.webp',
-			alt: 'The Perry House garden wedding photography of Nikki and Steve 15',
+			alt: 'Nikki and Steve seeing each other in the garden on their Monterey wedding day',
 			width: 1200,
 			height: 1800
 		},
 		{
 			src: '/assets/images/couples/sn-15.webp',
-			alt: 'Joyful wedding celebration of Nikki and Steve at The Perry House 16',
+			alt: 'Nikki and Steve in front of the carved wooden door of The Perry House',
 			width: 1200,
 			height: 1800
 		},
 		{
 			src: '/assets/images/couples/sn-16.webp',
-			alt: 'Timeless Monterey wedding photography by Clara Han Photography 17',
+			alt: 'Steve kissing Nikki on the cheek on a window seat at The Perry House',
 			width: 1200,
 			height: 1812
 		},
 		{
 			src: '/assets/images/couples/sn-17.webp',
-			alt: 'Evening reception celebration for Nikki and Steve in Monterey Bay 18',
+			alt: 'Nikki and Steve embracing on the front walk of The Perry House, a wedding venue in Monterey',
 			width: 1200,
 			height: 1800
 		}
@@ -122,9 +122,9 @@ export const steveNikki: Couple = {
 		[2, 3, 6, 10, 13, 16]
 	],
 	seo: {
-		title: 'Nikki & Steve | The Perry House Wedding, Monterey — Clara Han',
+		title: 'Perry House Wedding in Monterey | Nikki & Steve – Clara Han',
 		description:
-			"Explore Nikki and Steve's timeless wedding celebration at the historic Perry House in Monterey Bay, California, captured in natural light by Clara Han.",
+			"Nikki and Steve's garden wedding at the historic Perry House in Monterey: the ceremony, family moments and portraits, photographed by Clara Han.",
 		path: '/steve-nikki/',
 		image: '/assets/images/portfolio/featured-nikki-steve.webp',
 		imageAlt: 'Nikki and Steve wedding celebration at The Perry House in Monterey, California',

@@ -1,9 +1,9 @@
 import type { SeoData } from '#lib/types.ts';
 
 export const seo: SeoData = {
-	title: 'Photography Blog & Bay Area Location Guides | Clara Han',
+	title: 'Bay Area Engagement Stories & Location Guides | Clara Han',
 	description:
-		'Explore Bay Area engagement stories, Mori Point parking & trail guides, and California photo planning tips from South San Francisco photographer Clara Han.',
+		'Real Bay Area engagement stories and photo location guides by photographer Clara Han, including parking, trail and sunset tips for Mori Point in Pacifica.',
 	path: '/blogs/',
 	image: '/assets/images/couples/mj-09.webp',
 	imageAlt:

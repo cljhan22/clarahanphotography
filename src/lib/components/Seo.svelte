@@ -1,14 +1,32 @@
 <script lang="ts">
 	import { SITE_NAME, SITE_URL } from '#lib/data/site.ts';
-	import type { SeoData } from '#lib/types.ts';
+	import type { Photo, SeoData } from '#lib/types.ts';
 
-	let { seo }: { seo: SeoData } = $props();
+	/** `photos` are credited to Clara in the page's ImageGallery, for Google Images. */
+	let { seo, photos = [] }: { seo: SeoData; photos?: Photo[] } = $props();
 
 	const url = $derived(SITE_URL + seo.path);
 	const image = $derived(SITE_URL + seo.image);
+	const credited = $derived(
+		photos.map(({ src, alt }) => ({
+			'@type': 'ImageObject',
+			contentUrl: SITE_URL + src,
+			description: alt,
+			creator: { '@type': 'Person', name: 'Clara Han', url: `${SITE_URL}/about/` },
+			creditText: SITE_NAME,
+			copyrightNotice: SITE_NAME
+		}))
+	);
+	const graph = $derived(
+		seo.graph.map((node) =>
+			credited.length && [node['@type']].flat().includes('ImageGallery')
+				? { ...node, image: credited }
+				: node
+		)
+	);
 	// `<` is escaped so page data can never close the script element early.
 	const jsonLd = $derived(
-		JSON.stringify({ '@context': 'https://schema.org', '@graph': seo.graph }).replace(
+		JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(
 			/</g,
 			'\\u003c'
 		)
@@ -42,6 +60,7 @@
 	<meta name="twitter:title" content={seo.twitter.title} />
 	<meta name="twitter:description" content={seo.twitter.description} />
 	<meta name="twitter:image" content={image} />
+	<meta name="twitter:image:alt" content={seo.imageAlt} />
 
 	{@html `<script type="application/ld+json">${jsonLd}</` + `script>`}
 </svelte:head>

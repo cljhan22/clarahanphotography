@@ -117,9 +117,9 @@ export const claraAj: Couple = {
 		}
 	],
 	seo: {
-		title: 'Clara & AJ | Montalvo Arts Center Engagement — Clara Han',
+		title: 'Montalvo Arts Center Engagement Photos | Clara & AJ',
 		description:
-			"View Clara and AJ's autumn engagement session among the cypress paths and villa arches of Montalvo Arts Center in Saratoga, photographed by Clara Han.",
+			"Clara and AJ's autumn engagement photos at Montalvo Arts Center in Saratoga, among cypress paths, villa arches and golden ginkgo trees, by Clara Han.",
 		path: '/clara-aj/',
 		image: '/assets/images/couples/aj-02.webp',
 		imageAlt: 'Clara and AJ hand in hand on the cypress-lined garden path at Montalvo Arts Center',

@@ -30,12 +30,12 @@
 <section class="services-duo" aria-label="Photographs">
 	<ResponsivePhoto
 		src="/assets/images/couples/mj-02.webp"
-		alt="Mordecai kissing Jessica on the cheek above the ocean"
+		alt="Mordecai and Jessica cheek to cheek above the ocean at their Pacifica engagement session"
 		sizes="50vw"
 	/>
 	<ResponsivePhoto
 		src="/assets/images/home/hero-slide-6.webp"
-		alt="Newlyweds looking up from a curved brick staircase"
+		alt="Clara and AJ looking up from a curved brick staircase at Montalvo Arts Center"
 		sizes="50vw"
 	/>
 </section>
@@ -46,7 +46,7 @@
 		<div class="services-couples-photo">
 			<Film
 				src="/assets/images/services/couples.webp"
-				alt="A couple walking hand in hand past sunlit concrete"
+				alt="Anna and Adam walking hand in hand at the Salk Institute in La Jolla"
 				focus="50% 55%"
 				sizes="(max-width: 768px) 88vw, 390px"
 			/>
@@ -86,14 +86,14 @@
 			<div class="services-grad-main">
 				<Film
 					src="/assets/images/services/grad-main.webp"
-					alt="A graduate sitting on the lawn below the Campanile"
+					alt="UC Berkeley graduate sitting on the lawn below the Campanile"
 					sizes="(max-width: 768px) 66vw, 403px"
 				/>
 			</div>
 			<div class="services-grad-top">
 				<Film
 					src="/assets/images/services/grad-top.webp"
-					alt="Eight graduates lined up on the beach"
+					alt="Eight graduates in navy stoles lined up on the beach"
 					sizes="(max-width: 768px) 37vw, 225px"
 				/>
 			</div>

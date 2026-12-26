@@ -4,107 +4,107 @@ export const graduates = {
 	photos: [
 		{
 			src: '/assets/images/portfolio/grad-00.webp',
-			alt: 'California college graduation portrait by Clara Han Photography 1'
+			alt: 'UC Davis graduates in gold stoles in a field of golden grass'
 		},
 		{
 			src: '/assets/images/portfolio/grad-01.webp',
-			alt: 'California college graduation portrait by Clara Han Photography 2'
+			alt: 'UC Davis graduates sitting outside the Santa Cruz Surfing Museum'
 		},
 		{
 			src: '/assets/images/portfolio/grad-02.webp',
-			alt: 'Bay Area campus graduation portrait in natural light 3'
+			alt: 'UC Berkeley graduate with family in front of ornate bronze campus doors'
 		},
 		{
 			src: '/assets/images/portfolio/grad-03.webp',
-			alt: 'Bay Area campus graduation portrait in natural light 4'
+			alt: 'UC Berkeley graduate with family on the lawn below the Campanile'
 		},
 		{
 			src: '/assets/images/portfolio/grad-04.webp',
-			alt: 'Graduate celebrating outdoors with cap and stole 5'
+			alt: 'UC Santa Cruz graduate holding a bouquet on a bluff above the ocean'
 		},
 		{
 			src: '/assets/images/portfolio/grad-05.webp',
-			alt: 'Graduate celebrating outdoors with cap and stole 6'
+			alt: 'Graduate in a striped serape stole sitting on the grass with a bouquet'
 		},
 		{
 			src: '/assets/images/portfolio/grad-06.webp',
-			alt: 'University graduation portrait session in California 7'
+			alt: 'UC Santa Cruz and UC Berkeley graduates on the beach at dusk'
 		},
 		{
 			src: '/assets/images/portfolio/grad-07.webp',
-			alt: 'University graduation portrait session in California 8'
+			alt: 'UC Santa Cruz graduate on the beach at sunset'
 		},
 		{
 			src: '/assets/images/portfolio/grad-08.webp',
-			alt: 'Candid graduation celebration portrait 9'
+			alt: 'Close view of a UC Berkeley Class of 2025 stole and pink flowers'
 		},
 		{
 			src: '/assets/images/portfolio/grad-09.webp',
-			alt: 'Candid graduation celebration portrait 10'
+			alt: 'UC Berkeley graduation stole and bouquet held up against a blue sky'
 		},
 		{
 			src: '/assets/images/portfolio/grad-10.webp',
-			alt: 'Bay Area senior graduation photography 11'
+			alt: 'UC San Diego graduates in a row in front of Geisel Library'
 		},
 		{
 			src: '/assets/images/portfolio/grad-11.webp',
-			alt: 'Bay Area senior graduation photography 12'
+			alt: 'UC San Diego graduates tossing their caps beneath concrete arches'
 		},
 		{
 			src: '/assets/images/portfolio/grad-12.webp',
-			alt: 'Natural light graduate portrait outdoors 13'
+			alt: 'UC San Diego graduate sitting on a wall in front of Geisel Library'
 		},
 		{
 			src: '/assets/images/portfolio/grad-13.webp',
-			alt: 'Natural light graduate portrait outdoors 14'
+			alt: 'UC San Diego graduate looking back over her shoulder at Geisel Library'
 		},
 		{
 			src: '/assets/images/portfolio/grad-14.webp',
-			alt: 'Graduation stole and gown portrait session 15'
+			alt: 'Graduate in a white dress and navy stole on the beach in La Jolla'
 		},
 		{
 			src: '/assets/images/portfolio/grad-15.webp',
-			alt: 'Graduation stole and gown portrait session 16'
+			alt: 'Graduate standing in the shallows beside Scripps Pier in La Jolla'
 		},
 		{
 			src: '/assets/images/portfolio/grad-16.webp',
-			alt: 'Joyful campus graduation photography 17'
+			alt: 'Smiling Class of 2026 graduate leaning against a concrete wall'
 		},
 		{
 			src: '/assets/images/portfolio/grad-17.webp',
-			alt: 'Joyful campus graduation photography 18'
+			alt: 'Class of 2026 graduate in a white dress and navy stole on campus'
 		},
 		{
 			src: '/assets/images/portfolio/grad-18.webp',
-			alt: 'Editorial college graduation portrait 19'
+			alt: 'Two UC San Diego graduates tossing their caps in the air'
 		},
 		{
 			src: '/assets/images/portfolio/grad-19.webp',
-			alt: 'Editorial college graduation portrait 20'
+			alt: 'Five UC San Diego graduates leaning on a wall by Geisel Library'
 		},
 		{
 			src: '/assets/images/portfolio/grad-20.webp',
-			alt: 'Golden hour graduate portrait in California 21'
+			alt: 'Couple in graduation stoles outside Geisel Library at UC San Diego'
 		},
 		{
 			src: '/assets/images/portfolio/grad-21.webp',
-			alt: 'Golden hour graduate portrait in California 22'
+			alt: 'Group of graduates standing beneath Scripps Pier in La Jolla'
 		},
 		{
 			src: '/assets/images/portfolio/grad-22.webp',
-			alt: 'Bay Area graduation celebration photo 23'
+			alt: 'Large group of graduates celebrating on the beach in La Jolla'
 		},
 		{
 			src: '/assets/images/portfolio/grad-23.webp',
-			alt: 'Bay Area graduation celebration photo 24'
+			alt: 'Two graduates peeking around a concrete wall'
 		},
 		{
 			src: '/assets/images/portfolio/grad-24.webp',
-			alt: 'Timeless graduation portrait by Clara Han 25'
+			alt: 'UC San Diego graduates side by side in front of Geisel Library'
 		},
 		{
 			src: '/assets/images/portfolio/grad-25.webp',
-			alt: 'Timeless graduation portrait by Clara Han 26'
+			alt: 'UC San Diego graduates throwing their caps beneath a concrete arch'
 		}
 	] as Photo[],
 	columns: [
@@ -117,7 +117,7 @@ export const couples = {
 	photos: [
 		{
 			src: '/assets/images/couples/mj-09.webp',
-			alt: 'Mordecai proposing to Jessica at golden hour on the coastal bluffs of Mori Point in Pacifica',
+			alt: 'Mordecai proposing to Jessica at golden hour on the bluffs of Mori Point, Pacifica',
 			width: 1200,
 			height: 1800
 		},
@@ -129,19 +129,19 @@ export const couples = {
 		},
 		{
 			src: '/assets/images/couples/anna-03.webp',
-			alt: 'Anna and Adam candid coastal engagement portrait at Torrey Pines Gliderport',
+			alt: 'Anna and Adam walking hand in hand at the Salk Institute in La Jolla',
 			width: 1200,
 			height: 1800
 		},
 		{
 			src: '/assets/images/couples/anna-00.webp',
-			alt: 'Anna and Adam embracing at golden hour on the La Jolla bluffs',
+			alt: 'Anna and Adam hugging against a clear sky during their La Jolla engagement session',
 			width: 1200,
 			height: 1800
 		},
 		{
 			src: '/assets/images/couples/rw-00.webp',
-			alt: 'Rebecca and William exchanging vows during their Windansea Beach elopement',
+			alt: 'Rebecca and William holding hands with their officiant during their Windansea Beach elopement in La Jolla',
 			width: 1200,
 			height: 1800
 		},
@@ -153,7 +153,7 @@ export const couples = {
 		},
 		{
 			src: '/assets/images/couples/sn-04.webp',
-			alt: 'Nikki and Steve wedding celebration portrait at The Perry House in Monterey',
+			alt: 'Nikki walking down the porch steps on her father’s arm at The Perry House in Monterey',
 			width: 1200,
 			height: 1869
 		},
@@ -165,7 +165,7 @@ export const couples = {
 		},
 		{
 			src: '/assets/images/couples/rw-03.webp',
-			alt: 'Rebecca and William seaside elopement portrait in La Jolla, San Diego',
+			alt: 'Calla lily elopement bouquet resting on mossy rocks at Windansea Beach, La Jolla',
 			width: 1200,
 			height: 1800
 		}

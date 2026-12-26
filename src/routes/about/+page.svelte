@@ -20,7 +20,7 @@
 		<figure class="collage-monterosso">
 			<ResponsivePhoto
 				src="/assets/images/about/collage-monterosso.webp"
-				alt="Coastal houses with orange shutters in Monterosso al Mare"
+				alt="Sunlit building with orange shutters and balconies in Monterosso al Mare, Italy"
 				sizes="(max-width: 768px) 31vw, 244px"
 				priority
 			/>
@@ -29,7 +29,7 @@
 		<figure class="collage-switzerland">
 			<ResponsivePhoto
 				src="/assets/images/about/collage-switzerland.webp"
-				alt="Trains below green mountains in Arth-Goldau"
+				alt="Trains below green mountains in Arth-Goldau, Switzerland"
 				sizes="(max-width: 768px) 60vw, 401px"
 				priority
 			/>
@@ -68,7 +68,7 @@
 		<figure class="collage-santacruz">
 			<ResponsivePhoto
 				src="/assets/images/about/collage-santacruz.webp"
-				alt="Surfers waiting in green water at Pleasure Point"
+				alt="Surfers waiting for waves at Pleasure Point in Santa Cruz"
 				sizes="(max-width: 768px) 89vw, 563px"
 			/>
 			<figcaption>Pleasure Point, Santa Cruz</figcaption>
@@ -82,7 +82,7 @@
 	<div class="about-panel" role="tabpanel" hidden={active !== 'meet'}>
 		<ResponsivePhoto
 			src="/assets/images/about/tab-meet-clara.webp"
-			alt="Clara standing in a meadow of wildflowers"
+			alt="Clara Han, South San Francisco photographer, standing in a meadow of wildflowers"
 			sizes="(max-width: 768px) 53vw, 505px"
 		/>
 		<div class="about-panel-words">
@@ -96,7 +96,7 @@
 	<div class="about-panel" role="tabpanel" hidden={active !== 'approach'}>
 		<ResponsivePhoto
 			src="/assets/images/about/tab-approach.webp"
-			alt="A couple photographed by Clara"
+			alt="Long table set with linen, glassware and autumn flowers"
 			sizes="(max-width: 768px) 53vw, 505px"
 		/>
 		<div class="about-panel-words">
@@ -114,17 +114,17 @@
 	<div class="triptych-photos">
 		<ResponsivePhoto
 			src="/assets/images/portfolio/featured-mordecai-jessica.webp"
-			alt="Mordecai and Jessica holding each other above the Pacifica coast"
+			alt="Mordecai and Jessica hugging above the ocean at Mori Point in Pacifica"
 			sizes="(max-width: 768px) 27vw, 289px"
 		/>
 		<ResponsivePhoto
 			src="/assets/images/portfolio/featured-clara-aj.webp"
-			alt="Clara and AJ dancing beneath a stone archway"
+			alt="Clara and AJ hand in hand in front of an arched window at Montalvo Arts Center"
 			sizes="(max-width: 768px) 39vw, 313px"
 		/>
 		<ResponsivePhoto
 			src="/assets/images/portfolio/featured-anna-adam.webp"
-			alt="Anna and Adam embracing against a clear evening sky"
+			alt="Anna and Adam hugging against a clear sky during their La Jolla engagement session"
 			sizes="(max-width: 768px) 28vw, 289px"
 		/>
 	</div>

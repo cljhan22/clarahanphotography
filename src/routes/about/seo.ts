@@ -3,7 +3,7 @@ import type { SeoData } from '#lib/types.ts';
 export const seo: SeoData = {
 	title: 'About Clara Han | South San Francisco & Bay Area Photographer',
 	description:
-		'Meet Clara Han, a South San Francisco photographer inspired by nature and travel, documenting couples, engagements, and graduations across the Bay Area.',
+		'Meet Clara Han, a South San Francisco photographer inspired by nature and travel, documenting couples, engagements and graduates across the Bay Area.',
 	path: '/about/',
 	image: '/assets/images/about/tab-meet-clara.webp',
 	imageAlt: 'Portrait of Bay Area photographer Clara Han',

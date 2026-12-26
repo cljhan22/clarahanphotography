@@ -108,9 +108,9 @@ export const mordecaiJessica: Couple = {
 		label: 'Read the Story & Mori Point Parking & Trail Guide →'
 	},
 	seo: {
-		title: 'Mordecai & Jessica | Mori Point Engagement Photos — Clara Han',
+		title: 'Pacifica Engagement Photos | Mordecai & Jessica – Clara Han',
 		description:
-			"View Mordecai and Jessica's golden hour engagement session at Mori Point in Pacifica, CA—coastal cliffside portraits and proposal moments by Clara Han.",
+			"See Mordecai and Jessica's golden hour proposal and engagement photos on the ocean bluffs of Mori Point in Pacifica, by Bay Area photographer Clara Han.",
 		path: '/mordecai-jessica/',
 		image: '/assets/images/couples/mj-09.webp',
 		imageAlt:

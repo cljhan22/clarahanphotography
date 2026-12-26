@@ -1,9 +1,9 @@
 import type { SeoData } from '#lib/types.ts';
 
 export const seo: SeoData = {
-	title: 'Photography Portfolio | Bay Area Couples & Grads — Clara Han',
+	title: 'Engagement, Wedding & Graduation Portfolio | Clara Han',
 	description:
-		"Browse Clara Han's portfolio of Bay Area and California engagement sessions, coastal elopements, intimate weddings, and graduation portraits.",
+		'Engagements, elopements and weddings from Pacifica to Monterey and La Jolla, plus graduation photos at UC Berkeley, UC San Diego and Santa Cruz.',
 	path: '/portfolio/',
 	image: '/assets/images/portfolio/featured-mordecai-jessica.webp',
 	imageAlt: 'Mordecai and Jessica engagement portrait at Mori Point in Pacifica, California',

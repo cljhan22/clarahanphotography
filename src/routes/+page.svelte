@@ -17,7 +17,7 @@
 	<div class="home-hero-right">
 		<ResponsivePhoto
 			src="/assets/images/home/hero-right.webp"
-			alt="Hands resting on a satin wedding dress, in black and white"
+			alt="Clara and AJ holding hands, her satin gown beside his dark suit, in black and white"
 			sizes="(max-width: 768px) 80vw, 45vw"
 			priority
 		/>
@@ -76,13 +76,13 @@
 	<ResponsivePhoto
 		class="meet-small"
 		src="/assets/images/home/meet-clara-small.webp"
-		alt="Studio portrait of Clara holding a bouquet"
+		alt="Bay Area photographer Clara Han in a studio portrait with tulips"
 		sizes="(max-width: 768px) 33vw, 178px"
 	/>
 	<ResponsivePhoto
 		class="meet-main"
 		src="/assets/images/home/meet-clara-main.webp"
-		alt="Clara beside a mountain lake"
+		alt="Photographer Clara Han beside a mountain lake"
 		sizes="(max-width: 768px) 110vw, 860px"
 	/>
 </section>

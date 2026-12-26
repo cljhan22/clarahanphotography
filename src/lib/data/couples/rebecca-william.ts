@@ -6,46 +6,46 @@ export const rebeccaWilliam: Couple = {
 	photos: [
 		{
 			src: '/assets/images/couples/rw-00.webp',
-			alt: 'Rebecca and William smiling during their intimate seaside wedding ceremony at Windansea Beach',
+			alt: 'Rebecca and William holding hands with their officiant during their Windansea Beach elopement in La Jolla',
 			width: 1200,
 			height: 1800,
 			priority: true
 		},
 		{
 			src: '/assets/images/couples/rw-01.webp',
-			alt: 'Intimate coastal elopement moment of Rebecca and William overlooking the Pacific Ocean',
+			alt: 'Rebecca and William hugging on the shore at Windansea Beach as her veil lifts in the wind',
 			width: 1200,
 			height: 1800,
 			priority: true
 		},
 		{
 			src: '/assets/images/couples/rw-02.webp',
-			alt: 'Rebecca and William embracing by the ocean cliffs of La Jolla during their elopement',
+			alt: 'Rebecca holding a calla lily bouquet beside William against the sandstone at Windansea Beach',
 			width: 1200,
 			height: 1800,
 			priority: true
 		},
 		{
 			src: '/assets/images/couples/rw-03.webp',
-			alt: 'Rebecca and William celebrating along the shoreline of Windansea Beach in La Jolla',
+			alt: 'Calla lily elopement bouquet resting on mossy rocks at Windansea Beach, La Jolla',
 			width: 1200,
 			height: 1800
 		},
 		{
 			src: '/assets/images/couples/rw-04.webp',
-			alt: 'Candid beachside wedding portrait of Rebecca and William at Windansea',
+			alt: 'Rebecca and William walking along the water at dusk after their San Diego beach elopement',
 			width: 1200,
 			height: 1800
 		},
 		{
 			src: '/assets/images/couples/rw-05.webp',
-			alt: 'Timeless California elopement photography of Rebecca and William at sunset',
+			alt: 'Rebecca’s long veil trailing behind her as she walks Windansea Beach with William at sunset',
 			width: 1200,
 			height: 1800
 		},
 		{
 			src: '/assets/images/couples/rw-06.webp',
-			alt: 'Golden evening elopement portrait of Rebecca and William in San Diego',
+			alt: 'Black and white portrait of Rebecca and William laughing on their La Jolla elopement day',
 			width: 1200,
 			height: 1800
 		}
@@ -56,9 +56,9 @@ export const rebeccaWilliam: Couple = {
 		[2, 5]
 	],
 	seo: {
-		title: 'Rebecca & William | Windansea Beach Elopement — Clara Han',
+		title: 'Windansea Beach Elopement in La Jolla | Rebecca & William',
 		description:
-			"View Rebecca and William's intimate coastal elopement overlooking Windansea Beach in La Jolla, San Diego, photographed in natural light by Clara Han.",
+			"Rebecca and William's intimate beach elopement at Windansea in La Jolla, San Diego, photographed in soft evening light by California photographer Clara Han.",
 		path: '/rebecca-william/',
 		image: '/assets/images/couples/rw-00.webp',
 		imageAlt:

@@ -1,9 +1,9 @@
 import type { SeoData } from '#lib/types.ts';
 
 export const seo: SeoData = {
-	title: 'Bay Area Photography Services & Pricing | Clara Han',
+	title: 'Bay Area Engagement & Grad Photography Prices | Clara Han',
 	description:
-		'Explore Bay Area photography packages by Clara Han in South San Francisco. Couples & engagement sessions start at $300 and graduation sessions at $250.',
+		'Bay Area couples and engagement sessions from $300, and graduation sessions from $250. See what each collection includes and how booking with Clara Han works.',
 	path: '/services/',
 	image: '/assets/images/services/couples.webp',
 	imageAlt: 'Bay Area couples and engagement photography by Clara Han',
@@ -25,6 +25,7 @@ export const seo: SeoData = {
 			name: 'Bay Area Couples, Engagement & Graduation Photography',
 			provider: {
 				'@type': 'LocalBusiness',
+				'@id': 'https://clarahanphotography.com/#business',
 				name: 'Clara Han Photography',
 				url: 'https://clarahanphotography.com/'
 			},

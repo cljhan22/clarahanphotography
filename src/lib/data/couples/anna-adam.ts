@@ -6,52 +6,52 @@ export const annaAdam: Couple = {
 	photos: [
 		{
 			src: '/assets/images/couples/anna-00.webp',
-			alt: 'Anna and Adam embracing at golden hour on the coastal bluffs of Gliderport in La Jolla',
+			alt: 'Anna and Adam hugging against a clear sky during their La Jolla engagement session',
 			width: 1200,
 			height: 1800,
 			priority: true
 		},
 		{
 			src: '/assets/images/couples/anna-01.webp',
-			alt: 'Anna and Adam smiling together during their coastal engagement shoot in La Jolla',
+			alt: 'Anna and Adam kissing at the edge of the water under a pink La Jolla sunset',
 			width: 1200,
 			height: 1800,
 			priority: true
 		},
 		{
 			src: '/assets/images/couples/anna-02.webp',
-			alt: 'Anna and Adam sharing a warm embrace along the sandstone bluffs of La Jolla',
+			alt: 'Close view of Adam holding Anna’s hand with her engagement ring in warm light',
 			width: 1200,
 			height: 1800,
 			priority: true
 		},
 		{
 			src: '/assets/images/couples/anna-03.webp',
-			alt: 'Candid golden hour engagement portrait of Anna and Adam overlooking the La Jolla coastline',
+			alt: 'Anna and Adam walking hand in hand at the Salk Institute in La Jolla',
 			width: 1200,
 			height: 1800
 		},
 		{
 			src: '/assets/images/couples/anna-04.webp',
-			alt: 'Intimate sunset engagement portrait of Anna and Adam in San Diego',
+			alt: 'Black and white engagement portrait of Anna and Adam on the beach below the La Jolla cliffs',
 			width: 1200,
 			height: 1800
 		},
 		{
 			src: '/assets/images/couples/anna-05.webp',
-			alt: 'Natural light coastal engagement photo of Anna and Adam in California',
+			alt: 'Anna and Adam kissing at sunset on the beach in La Jolla, San Diego',
 			width: 1200,
 			height: 1800
 		},
 		{
 			src: '/assets/images/couples/anna-06.webp',
-			alt: 'Anna and Adam walking along the cliffs at Torrey Pines Gliderport at sunset',
+			alt: 'Adam dipping Anna for a kiss below the golden sandstone cliffs of La Jolla',
 			width: 1200,
 			height: 1800
 		},
 		{
 			src: '/assets/images/couples/anna-07.webp',
-			alt: 'Romantic golden hour moment between Anna and Adam on the La Jolla bluffs',
+			alt: 'Anna and Adam embracing on the shore at dusk during their San Diego engagement photos',
 			width: 1200,
 			height: 1800
 		}
@@ -62,9 +62,9 @@ export const annaAdam: Couple = {
 		[2, 5]
 	],
 	seo: {
-		title: 'Anna & Adam | Gliderport, La Jolla Engagement — Clara Han',
+		title: 'La Jolla Engagement Photos | Anna & Adam – Clara Han',
 		description:
-			"Explore Anna and Adam's golden hour engagement session on the coastal bluffs of Torrey Pines Gliderport in La Jolla, photographed by Clara Han.",
+			"Anna and Adam's sunset engagement photos in La Jolla, from the Salk Institute to the beach below the Torrey Pines cliffs, by California photographer Clara Han.",
 		path: '/anna-adam/',
 		image: '/assets/images/couples/anna-00.webp',
 		imageAlt: 'Anna and Adam embracing at golden hour on the coastal bluffs of La Jolla',

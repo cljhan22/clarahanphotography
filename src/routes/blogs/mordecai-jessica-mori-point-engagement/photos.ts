@@ -42,7 +42,7 @@ export const photos: Photo[] = [
 	},
 	{
 		src: '/assets/images/couples/mj-11.webp',
-		alt: 'Jessica in a cozy white knit cardigan smiling warmly as she hugs Mordecai overlooking Sharp Park Beach and the Pacifica Pier',
+		alt: 'Jessica in a white knit cardigan smiling as she hugs Mordecai overlooking Sharp Park Beach and the Pacifica Pier',
 		width: 1200,
 		height: 1755
 	},

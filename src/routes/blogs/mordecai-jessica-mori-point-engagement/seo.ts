@@ -2,7 +2,7 @@ import type { SeoData } from '#lib/types.ts';
 import { faqs } from './faqs.ts';
 
 export const seo: SeoData = {
-	title: 'Mori Point Engagement Photos, Parking & Trail Guide | Clara Han',
+	title: 'Mori Point Engagement Photos, Parking & Trail | Clara Han',
 	description:
 		"Inside Mordecai & Jessica's golden hour engagement session at Mori Point, Pacifica—plus neighborhood parking tips, trail walk times, and photo advice.",
 	path: '/blogs/mordecai-jessica-mori-point-engagement/',
@@ -22,7 +22,7 @@ export const seo: SeoData = {
 	},
 	article: {
 		published: '2026-12-25',
-		modified: '2026-12-25',
+		modified: '2026-12-26',
 		author: 'Clara Han',
 		section: 'Engagement Sessions',
 		tags: [
@@ -48,7 +48,7 @@ export const seo: SeoData = {
 				'https://clarahanphotography.com/assets/images/couples/mj-14.webp'
 			],
 			datePublished: '2026-12-25',
-			dateModified: '2026-12-25',
+			dateModified: '2026-12-26',
 			author: {
 				'@type': 'Person',
 				name: 'Clara Han',

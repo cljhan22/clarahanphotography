@@ -1,9 +1,9 @@
 import type { SeoData } from '#lib/types.ts';
 
 export const seo: SeoData = {
-	title: 'Clara Han Photography | Bay Area Couples & Grad Photographer',
+	title: 'Bay Area Engagement & Graduation Photographer | Clara Han',
 	description:
-		'South San Francisco & Bay Area photographer Clara Han captures natural, timeless engagement sessions, couples portraits, and graduations across California.',
+		'Clara Han is a Bay Area photographer based in South San Francisco, creating natural, timeless engagement, couples and graduation photos across California.',
 	path: '/',
 	image: '/assets/images/home/hero-right.webp',
 	imageAlt:
@@ -39,7 +39,7 @@ export const seo: SeoData = {
 				'https://clarahanphotography.com/assets/images/couples/mj-09.webp'
 			],
 			description:
-				'Bay Area photographer specializing in natural, timeless engagement sessions, couples portraits, intimate weddings, and graduation photography in South San Francisco, Pacifica, San Francisco, Monterey, and across California.',
+				'Bay Area photographer specializing in natural, timeless engagement sessions, couples portraits, intimate weddings, and graduation photography in South San Francisco, Pacifica, San Francisco, Berkeley, Santa Cruz, Monterey, San Diego, and across California.',
 			email: 'mailto:claraahan@gmail.com',
 			priceRange: '$$',
 			address: {
@@ -67,7 +67,23 @@ export const seo: SeoData = {
 				},
 				{
 					'@type': 'City',
+					name: 'Berkeley, CA'
+				},
+				{
+					'@type': 'City',
+					name: 'Saratoga, CA'
+				},
+				{
+					'@type': 'City',
+					name: 'Santa Cruz, CA'
+				},
+				{
+					'@type': 'City',
 					name: 'Monterey, CA'
+				},
+				{
+					'@type': 'City',
+					name: 'San Diego, CA'
 				},
 				{
 					'@type': 'State',

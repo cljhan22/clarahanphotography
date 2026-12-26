@@ -33,6 +33,10 @@ npm run preview   # serve the build locally
 2. Copy a file in `src/lib/data/couples/`, edit it, and register it in `index.ts`.
 3. Link to it from the portfolio page and add it to `static/sitemap.xml`.
 
+## Search
+
+Each page's title and description are in its `seo.ts` (couples: in their data file). Write each photo's `alt` as what the photo shows, with the couple, campus or place when known. Update `lastmod` in `static/sitemap.xml` after a real change.
+
 ## Photos
 
 Put full-quality photos (about 1200px wide or larger) in `static/assets/images/`. Smaller copies are made automatically by `scripts/optimize-images.js`, and each visitor downloads the size that fits their screen. The fullscreen viewer always shows the original.

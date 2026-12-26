@@ -8,7 +8,7 @@
 	const couple = $derived(data.couple);
 </script>
 
-<Seo seo={couple.seo} />
+<Seo seo={couple.seo} photos={couple.photos} />
 
 <section class="words">
 	<h1 class="heading couple-names">{couple.names.toLowerCase().replace('+', '&')}</h1>

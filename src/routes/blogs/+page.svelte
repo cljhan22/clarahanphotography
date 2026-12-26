@@ -88,7 +88,7 @@
 			<a class="blog-card-media" href="/anna-adam/">
 				<ResponsivePhoto
 					src="/assets/images/portfolio/featured-anna-adam.webp"
-					alt="Anna and Adam embracing at golden hour on the coastal bluffs of Torrey Pines Gliderport in La Jolla"
+					alt="Anna and Adam hugging against a clear sky during their La Jolla engagement session"
 					sizes="(max-width: 768px) 89vw, 331px"
 				/>
 			</a>
@@ -104,7 +104,7 @@
 			<a class="blog-card-media" href="/rebecca-william/">
 				<ResponsivePhoto
 					src="/assets/images/portfolio/featured-rebecca-william.webp"
-					alt="Rebecca and William celebrating their intimate coastal elopement at Windansea Beach in La Jolla, San Diego"
+					alt="Rebecca and William hugging on the shore at Windansea Beach as her veil lifts in the wind"
 					sizes="(max-width: 768px) 89vw, 331px"
 				/>
 			</a>
@@ -121,7 +121,7 @@
 			<a class="blog-card-media" href="/steve-nikki/">
 				<ResponsivePhoto
 					src="/assets/images/portfolio/featured-nikki-steve.webp"
-					alt="Nikki and Steve celebrating their historic wedding at The Perry House in Monterey, California"
+					alt="Nikki and Steve beside the bay windows of the historic Perry House on their wedding day"
 					sizes="(max-width: 768px) 89vw, 331px"
 				/>
 			</a>

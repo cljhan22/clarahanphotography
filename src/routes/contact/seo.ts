@@ -1,9 +1,9 @@
 import type { SeoData } from '#lib/types.ts';
 
 export const seo: SeoData = {
-	title: 'Contact & Book a Session | Clara Han Photography — Bay Area',
+	title: 'Book a Bay Area Photographer | Contact Clara Han',
 	description:
-		'Inquire about engagement sessions, couples portraits, intimate weddings, and graduation photography in South San Francisco and across the Bay Area.',
+		'Planning an engagement, wedding, graduation or couples session in the Bay Area? Share your date and story with photographer Clara Han to check availability.',
 	path: '/contact/',
 	image: '/assets/images/home/hero-right.webp',
 	imageAlt: 'Clara Han Photography Bay Area couples portrait',

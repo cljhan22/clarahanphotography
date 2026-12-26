@@ -15,7 +15,7 @@
 	const photos = $derived(active === 'graduates' ? graduates.photos : couples.photos);
 </script>
 
-<Seo {seo} />
+<Seo {seo} photos={graduates.photos} />
 
 <h1 class="tagline portfolio-words">
 	Each celebration is unique, shaped by the people, places, and moments that make it yours. This
@@ -28,7 +28,7 @@
 	<a class="featured-story" href="/anna-adam/">
 		<ResponsivePhoto
 			src="/assets/images/portfolio/featured-anna-adam.webp"
-			alt="Anna and Adam embracing against a clear evening sky"
+			alt="Anna and Adam hugging against a clear sky during their La Jolla engagement session"
 			sizes="(max-width: 768px) 79vw, 249px"
 			priority
 		/>
@@ -38,7 +38,7 @@
 	<a class="featured-story" href="/clara-aj/">
 		<ResponsivePhoto
 			src="/assets/images/couples/cta-bg.webp"
-			alt="Clara and AJ beneath the arches of a villa"
+			alt="Clara and AJ beneath the vine-covered arches of Montalvo Arts Center in Saratoga"
 			sizes="(max-width: 768px) 79vw, 559px"
 			priority
 		/>
@@ -48,7 +48,7 @@
 	<a class="featured-story" href="/mordecai-jessica/">
 		<ResponsivePhoto
 			src="/assets/images/portfolio/featured-mordecai-jessica.webp"
-			alt="Mordecai and Jessica holding each other above the Pacifica coast"
+			alt="Mordecai and Jessica hugging above the ocean at Mori Point in Pacifica"
 			sizes="(max-width: 768px) 79vw, 249px"
 			priority
 		/>
@@ -58,7 +58,7 @@
 	<a class="featured-story" href="/rebecca-william/">
 		<ResponsivePhoto
 			src="/assets/images/portfolio/featured-rebecca-william.webp"
-			alt="Rebecca's veil lifting in the wind on the shore at Windansea"
+			alt="Rebecca and William hugging on the shore at Windansea Beach as her veil lifts in the wind"
 			sizes="(max-width: 768px) 79vw, 249px"
 		/>
 		<h2>Rebecca &amp; William</h2>
@@ -67,7 +67,7 @@
 	<a class="featured-story" href="/steve-nikki/">
 		<ResponsivePhoto
 			src="/assets/images/portfolio/featured-nikki-steve.webp"
-			alt="Nikki and Steve beside the bay windows of the Perry House"
+			alt="Nikki and Steve beside the bay windows of the historic Perry House on their wedding day"
 			sizes="(max-width: 768px) 79vw, 249px"
 		/>
 		<h2>Nikki &amp; Steve</h2>
