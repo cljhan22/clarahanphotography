@@ -32,3 +32,4 @@ Open `index.html` directly in any modern browser. All internal navigation and as
 - `assets/images/` & `assets/fonts/` — Local offline image and font assets
 # clarahanphotography
 # clarahanphotography
+# clarahanphotography
