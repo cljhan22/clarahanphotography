@@ -107,27 +107,15 @@
 	<!-- Body Part 1: The Location -->
 	<section class="band">
 		<div class="article-prose">
-			<h2>Why Mori Point in Pacifica Is One of My Favorite Bay Area Engagement Locations</h2>
+			<h2>Engagement Session at Mori Point</h2>
 			<p>
-				Some afternoons on the Northern California coast feel almost too dreamy to be real—and the
-				day I photographed Mordecai and Jessica's engagement session at <strong>
-					Mori Point in Pacifica
-				</strong> was one of those rare, crystal-clear coastal evenings. Just fifteen minutes from my
-				home base in South San Francisco and a short drive south of San Francisco along Highway 1, Mori
-				Point feels worlds away from the pace of the city.
+				Part of the Golden Gate National Recreation Area, Mori Point offers an incredible mix of textures all within a compact coastal headland. In a single engagement shoot, you get sweeping Pacific Ocean panoramas and lush grassy hilltops with long views stretching north toward Sharp Park Beach and the Pacifica Pier.
 			</p>
 			<p>
-				Part of the Golden Gate National Recreation Area, Mori Point offers an incredible mix of
-				textures all within a compact coastal headland. In a single engagement shoot, you get
-				sweeping Pacific Ocean panoramas, dramatic rust-and-gold cliffs plunging into rolling white
-				surf, lush grassy hilltops, rustic wooden staircases, a weathered trail overlook bench, and
-				long views stretching north toward Sharp Park Beach and the Pacifica Pier.
+				For Mordecai and Jessica, the vision was a setting that felt distinctly green and coastal. While we had originally planned to shoot in Santa Cruz, a quick scout of the area we initially had in mind, pointed us towards Mori Point, which offered a closer match to what the couple had envisioned.
 			</p>
 			<p>
-				What makes this location especially magical for couples like Mordecai and Jessica is how
-				open and unhurried it feels. Even when hikers are strolling along the outer trails, there
-				are plenty of quiet pockets along the ridge where you can breathe in the ocean air, hear the
-				waves crashing below, and stay completely present with each other.
+				Especially during the winter months, coastal hillsides can often look dried out and muted. But the upper trails of Mori Point still held onto their rich green tones, creating exactly the kind of landscape we were looking for. Paired with the rugged coastline and open ocean views, it felt like the most perfect setting to shoot.
 			</p>
 		</div>
 	</section>
@@ -156,25 +144,14 @@
 		<div class="article-prose">
 			<h2>Parking Around the Neighborhood at Mori Point</h2>
 			<p>
-				One of the first questions couples ask when we plan a <strong>
-					Mori Point engagement session
-				</strong> is where to park—and knowing what to expect ahead of time makes the whole afternoon
-				start off calm and stress-free.
+				One of the first questions couples ask when planning an <strong>engagement session</strong> is routing to the destination and knowing what to expect ahead of time for a stress-free session.
 			</p>
 			<p>
-				Right off Highway 1 near the Mori Point entrance (by Mori Point Road and Allen Road), there
-				is a small trailhead parking area. Because it only holds roughly eight to ten vehicles, it
-				fills up quickly—especially on sunny afternoons, weekends, and right before sunset when
-				locals head out for an evening walk.
+				Right off Highway 1 near the Mori Point entrance (by Bradford Way and Old Mori Rd), there is a small trailhead parking area. Though it only holds roughly eight to ten vehicles, there is plenty of residential parking nearby. Even on the most popular days, Friday or Saturday evenings, you can almost always find an open spot a block or two away.
 			</p>
-			<h3>Using the Nearby Residential Neighborhood Parking</h3>
+			<h3>Arriving to your Engagement Session</h3>
 			<p>
-				Whenever that small entrance lot is full, the best and easiest option is <strong>
-					street parking in the surrounding Pacifica residential neighborhood
-				</strong>—specifically along <strong>Bradford Way</strong> and
-				<strong>Mori Point Road</strong> right beside the park access points. That is what makes Mori
-				Point so convenient compared to busier San Francisco overlooks: even on a golden Friday or Saturday
-				evening, you can almost always find an open curb spot just a block or two away.
+				To allow for ample time, I often suggest couples to arrive 2 hours before sunset. This way, you are given plenty of time to enjoy the trail, not feel rushed, and make any last minute touch ups or restroom breaks. Before the day of your shoot, here are some thing to take into consideration:
 			</p>
 			<ul class="article-tips">
 				<li>
@@ -201,17 +178,10 @@
 		<div class="article-prose">
 			<h2>The Time to the Trail: Walking from the Neighborhood to the Coastal Bluffs</h2>
 			<p>
-				Once you park in the neighborhood, getting onto the trail is quick and effortless. From
-				street parking along Bradford Way or Mori Point Road, it takes only about <strong>
-					2 to 3 minutes on foot
-				</strong> to reach the Mori Point trailhead entrance.
+				Once you park in the neighborhood, getting onto the trail is quick and only takes about <strong>2 to 3 minutes on foot</strong> to reach the Mori Point trailhead entrance.
 			</p>
 			<p>
-				From the trailhead out to the main oceanfront bluffs where we photographed Mordecai and
-				Jessica, plan on about a <strong>10-to-15-minute walk</strong> each way (roughly half a mile to
-				three-quarters of a mile, depending on which path we take). You definitely do not need to be an
-				avid hiker to enjoy Mori Point, and we always treat the walk itself as part of the session rather
-				than a rush to the finish line.
+				From the trailhead out to the main oceanfront bluffs where we photographed Mordecai and Jessica, plan on about a <strong>10-to-15-minute walk</strong> each way (roughly half a mile to three-quarters of a mile, depending on which path we take). You definitely do not need to be an avid hiker to enjoy Mori Point, and we always treat the walk itself as part of the session rather than a rushing.
 			</p>
 			<h3>What the Trail Terrain Feels Like</h3>
 			<p>
@@ -224,13 +194,7 @@
 				way back down!
 			</p>
 			<p>
-				Because the dirt paths can be dusty and slightly uneven, comfortable footwear is key.
-				Mordecai and Jessica leaned right into the relaxed coastal feel by wearing crisp white
-				sneakers—which not only made navigating the trail and wooden steps effortless, but also
-				looked completely natural and timeless with Jessica's white eyelet sundress and Mordecai's
-				breezy linen button-down and denim. If you prefer wearing heels or dress shoes for certain
-				portraits, I always suggest hiking in sneakers or flats and packing your second pair in a
-				tote bag to slip on at the overlook.
+				Because the dirt paths can be dusty and slightly uneven, comfortable footwear is key. Mordecai and Jessica leaned right into the relaxed coastal feel by wearing sneakers—which not only made navigating the trail and wooden steps effortless, but also looked completely natural and timeless with Jessica's white sundress and Mordecai's button-down. If you prefer wearing heels or dress shoes for certain portraits, I always suggest hiking in sneakers or flats and packing your second pair in a tote bag to slip on at the overlook.
 			</p>
 
 			<blockquote class="article-quote">
