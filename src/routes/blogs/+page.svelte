@@ -1,5 +1,6 @@
 <script lang="ts">
 	import CtaBanner from '#lib/components/CtaBanner.svelte';
+	import ResponsivePhoto from '#lib/components/ResponsivePhoto.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { seo } from './seo.ts';
 </script>
@@ -24,13 +25,13 @@
 <section class="band blog-featured" aria-labelledby="featured-post-title">
 	<article class="blog-featured-grid">
 		<a class="blog-featured-media" href="/blogs/mordecai-jessica-mori-point-engagement/">
-			<img
+			<ResponsivePhoto
 				src="/assets/images/couples/mj-09.webp"
 				alt="Mordecai kneeling to propose to Jessica at golden hour on the coastal bluffs of Mori Point in Pacifica, California"
 				width="1200"
 				height="1800"
-				fetchpriority="high"
-				decoding="async"
+				sizes="(max-width: 768px) 89vw, 519px"
+				priority
 			/>
 		</a>
 
@@ -91,13 +92,12 @@
 	<div class="blog-more-grid">
 		<article class="blog-card">
 			<a class="blog-card-media" href="/anna-adam/">
-				<img
-					loading="lazy"
+				<ResponsivePhoto
 					src="/assets/images/portfolio/featured-anna-adam.webp"
 					alt="Anna and Adam embracing at golden hour on the coastal bluffs of Torrey Pines Gliderport in La Jolla"
 					width="800"
 					height="1200"
-					decoding="async"
+					sizes="(max-width: 768px) 89vw, 331px"
 				/>
 			</a>
 			<p class="blog-card-tag">Engagement Gallery</p>
@@ -110,13 +110,12 @@
 
 		<article class="blog-card">
 			<a class="blog-card-media" href="/rebecca-william/">
-				<img
-					loading="lazy"
+				<ResponsivePhoto
 					src="/assets/images/portfolio/featured-rebecca-william.webp"
 					alt="Rebecca and William celebrating their intimate coastal elopement at Windansea Beach in La Jolla, San Diego"
 					width="800"
 					height="1200"
-					decoding="async"
+					sizes="(max-width: 768px) 89vw, 331px"
 				/>
 			</a>
 			<p class="blog-card-tag">Coastal Elopement</p>
@@ -130,13 +129,12 @@
 
 		<article class="blog-card">
 			<a class="blog-card-media" href="/steve-nikki/">
-				<img
-					loading="lazy"
+				<ResponsivePhoto
 					src="/assets/images/portfolio/featured-nikki-steve.webp"
 					alt="Nikki and Steve celebrating their historic wedding at The Perry House in Monterey, California"
 					width="800"
 					height="1200"
-					decoding="async"
+					sizes="(max-width: 768px) 89vw, 331px"
 				/>
 			</a>
 			<p class="blog-card-tag">Intimate Wedding</p>

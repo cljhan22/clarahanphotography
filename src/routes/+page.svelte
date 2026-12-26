@@ -1,6 +1,7 @@
 <script lang="ts">
 	import CtaBanner from '#lib/components/CtaBanner.svelte';
 	import ParallaxBanner from '#lib/components/ParallaxBanner.svelte';
+	import ResponsivePhoto from '#lib/components/ResponsivePhoto.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import Slideshow from '#lib/components/Slideshow.svelte';
 	import { heroSlides, triptychSlides } from './slides.ts';
@@ -12,19 +13,19 @@
 <!-- Hero Split Banner -->
 <section class="band home-hero">
 	<div class="home-hero-card">
-		<Slideshow class="home-hero-left" slides={heroSlides} />
+		<Slideshow class="home-hero-left" slides={heroSlides} sizes="(max-width: 768px) 51vw, 528px" />
 
 		<div
 			class="home-hero-right crop-frame"
 			style="--cw: 100cqw; --ar: 0.66667; --cx: 0.5; --cy: 0.28387;"
 		>
-			<img
+			<ResponsivePhoto
 				src="/assets/images/home/hero-right.webp"
 				alt="Black and white portrait of a couple holding hands during a Bay Area session"
 				width="1200"
 				height="1800"
-				fetchpriority="high"
-				decoding="async"
+				sizes="(max-width: 768px) 50vw, 528px"
+				priority
 			/>
 		</div>
 
@@ -73,29 +74,32 @@
 			class="triptych-left crop-frame"
 			style="--cw: 100.709cqw; --ar: 0.65844; --cx: 1; --cy: 0.84379;"
 		>
-			<img
-				loading="lazy"
+			<ResponsivePhoto
 				src="/assets/images/home/triptych-left.webp"
 				alt="Intimate wedding celebration detail in California"
 				width="800"
 				height="1215"
-				decoding="async"
+				sizes="(max-width: 768px) 27vw, 284px"
 			/>
 		</div>
 
-		<Slideshow class="triptych-center" slides={triptychSlides} interval={3800} />
+		<Slideshow
+			class="triptych-center"
+			slides={triptychSlides}
+			sizes="(max-width: 768px) 39vw, 313px"
+			interval={3800}
+		/>
 
 		<div
 			class="triptych-right crop-frame"
 			style="--cw: 100cqw; --ar: 0.66834; --cx: 0.5; --cy: 0.99992;"
 		>
-			<img
-				loading="lazy"
+			<ResponsivePhoto
 				src="/assets/images/home/triptych-right.webp"
 				alt="Natural light engagement portrait by Clara Han"
 				width="800"
 				height="1197"
-				decoding="async"
+				sizes="(max-width: 768px) 28vw, 289px"
 			/>
 		</div>
 
@@ -119,26 +123,24 @@
 <section class="band home-meet">
 	<div class="home-meet-photos-mobile">
 		<div class="home-meet-small photo-frame">
-			<img
-				loading="lazy"
+			<ResponsivePhoto
 				src="/assets/images/home/meet-clara-small.webp"
 				alt="Bay Area photographer Clara Han holding fresh flowers"
 				width="800"
 				height="1200"
-				decoding="async"
+				sizes="(max-width: 768px) 33vw, 178px"
 			/>
 		</div>
 		<div
 			class="home-meet-main crop-frame"
 			style="--cw: 217.694cqw; --ar: 1.5; --cx: 0.5635; --cy: 0.97759;"
 		>
-			<img
-				loading="lazy"
+			<ResponsivePhoto
 				src="/assets/images/home/meet-clara-main.webp"
 				alt="Portrait of photographer Clara Han smiling by an alpine lake"
 				width="1200"
 				height="800"
-				decoding="async"
+				sizes="(max-width: 768px) 105vw, 1095px"
 			/>
 		</div>
 	</div>

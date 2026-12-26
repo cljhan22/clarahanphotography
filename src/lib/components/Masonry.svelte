@@ -9,13 +9,17 @@
 	}
 
 	let { photos, columns }: Props = $props();
+
+	const sizes = $derived(
+		columns.length === 2 ? '(max-width: 768px) 46vw, 370px' : '(max-width: 768px) 30vw, 328px'
+	);
 </script>
 
 <div class="masonry-{columns.length}col">
 	{#each columns as column, i (i)}
 		<div class="masonry-col">
 			{#each column as index (index)}
-				<PhotoButton {photos} {index} />
+				<PhotoButton {photos} {index} {sizes} />
 			{/each}
 		</div>
 	{/each}

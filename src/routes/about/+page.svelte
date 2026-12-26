@@ -1,5 +1,6 @@
 <script lang="ts">
 	import CtaBanner from '#lib/components/CtaBanner.svelte';
+	import ResponsivePhoto from '#lib/components/ResponsivePhoto.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import TabBar from '#lib/components/TabBar.svelte';
 	import { seo } from './seo.ts';
@@ -18,12 +19,13 @@
 <section class="band about-collage">
 	<figure class="about-photo about-fig-landro" style="margin:0;">
 		<div class="crop-frame" style="--cw: 150.199cqw; --ar: 1.50094; --cx: 0.79068; --cy: 0.5;">
-			<img
+			<ResponsivePhoto
 				src="/assets/images/about/collage-landro.webp"
 				alt="Alpine waters at Lago di Landro, Italy photographed by Clara Han"
 				width="800"
 				height="533"
-				decoding="async"
+				sizes="(max-width: 768px) 63vw, 377px"
+				priority
 			/>
 		</div>
 		<figcaption class="t-caption">Lago di Landro, Italy</figcaption>
@@ -31,13 +33,12 @@
 
 	<figure class="about-photo about-fig-yosemite" style="margin:0;">
 		<div class="photo-frame">
-			<img
-				loading="lazy"
+			<ResponsivePhoto
 				src="/assets/images/about/collage-yosemite.webp"
 				alt="Golden granite cliffs in Yosemite National Park, California"
 				width="800"
 				height="1200"
-				decoding="async"
+				sizes="(max-width: 768px) 28vw, 203px"
 			/>
 		</div>
 		<figcaption class="t-caption">Yosemite National Park</figcaption>
@@ -46,13 +47,13 @@
 	<div class="stage">
 		<figure class="about-photo about-fig-monterosso" style="margin:0;">
 			<div class="photo-frame">
-				<img
+				<ResponsivePhoto
 					src="/assets/images/about/collage-monterosso.webp"
 					alt="Coastal hillside view in Monterosso al Mare, Italy"
 					width="800"
 					height="1200"
-					fetchpriority="high"
-					decoding="async"
+					sizes="(max-width: 768px) 31vw, 244px"
+					priority
 				/>
 			</div>
 			<figcaption class="t-caption">Monterosso al Mare, Italy</figcaption>
@@ -60,13 +61,13 @@
 
 		<figure class="about-photo about-fig-switzerland" style="margin:0;">
 			<div class="photo-frame">
-				<img
+				<ResponsivePhoto
 					src="/assets/images/about/collage-switzerland.webp"
 					alt="Scenic mountain landscape in Arth-Goldau, Switzerland"
 					width="800"
 					height="1200"
-					fetchpriority="high"
-					decoding="async"
+					sizes="(max-width: 768px) 60vw, 401px"
+					priority
 				/>
 			</div>
 			<figcaption class="t-caption">Arth-Goldau, Switzerland</figcaption>
@@ -80,13 +81,12 @@
 
 		<figure class="about-photo about-fig-dolomites" style="margin:0;">
 			<div class="photo-frame">
-				<img
-					loading="lazy"
+				<ResponsivePhoto
 					src="/assets/images/about/collage-dolomites.webp"
 					alt="Mountain ridges at Three Peaks in The Dolomites, Italy"
 					width="800"
 					height="1200"
-					decoding="async"
+					sizes="(max-width: 768px) 43vw, 344px"
 				/>
 			</div>
 			<figcaption class="t-caption">Three Peaks, The Dolomites</figcaption>
@@ -94,13 +94,12 @@
 
 		<figure class="about-photo about-fig-santacruz" style="margin:0;">
 			<div class="photo-frame">
-				<img
-					loading="lazy"
+				<ResponsivePhoto
 					src="/assets/images/about/collage-santacruz.webp"
 					alt="Ocean sunset overlooking Pleasure Point in Santa Cruz, California"
 					width="1200"
 					height="1800"
-					decoding="async"
+					sizes="(max-width: 768px) 89vw, 563px"
 				/>
 			</div>
 			<figcaption class="t-caption">Pleasure Point, Santa Cruz</figcaption>
@@ -122,13 +121,12 @@
 				class="about-panel-media is-meet crop-frame"
 				style="--cw: 167.547cqw; --ar: 0.66667; --cx: 0.49766; --cy: 0.5049;"
 			>
-				<img
-					loading="lazy"
+				<ResponsivePhoto
 					src="/assets/images/about/tab-meet-clara.webp"
 					alt="Portrait of South San Francisco photographer Clara Han"
 					width="800"
 					height="1200"
-					decoding="async"
+					sizes="(max-width: 768px) 89vw, 557px"
 				/>
 			</div>
 			<div class="about-panel-copy">
@@ -150,13 +148,12 @@
 			hidden={active !== 'approach'}
 		>
 			<div class="about-panel-media is-std photo-frame">
-				<img
-					loading="lazy"
+				<ResponsivePhoto
 					src="/assets/images/about/tab-approach.webp"
 					alt="Editorial couple and engagement photography approach by Clara Han"
 					width="800"
 					height="1201"
-					decoding="async"
+					sizes="(max-width: 768px) 53vw, 265px"
 				/>
 			</div>
 			<div class="about-panel-copy">
@@ -178,13 +175,12 @@
 			hidden={active !== 'inspiration'}
 		>
 			<div class="about-panel-media is-std photo-frame">
-				<img
-					loading="lazy"
+				<ResponsivePhoto
 					src="/assets/images/about/tab-inspiration.webp"
 					alt="Natural golden hour celebration photography in California"
 					width="800"
 					height="1092"
-					decoding="async"
+					sizes="(max-width: 768px) 53vw, 266px"
 				/>
 			</div>
 			<div class="about-panel-copy">
@@ -207,33 +203,30 @@
 <section class="band about-triptych">
 	<div class="stage">
 		<div class="triptych-left photo-frame">
-			<img
-				loading="lazy"
+			<ResponsivePhoto
 				src="/assets/images/portfolio/featured-mordecai-jessica.webp"
 				alt="Mordecai and Jessica embracing at Mori Point in Pacifica during golden hour"
 				width="800"
 				height="1200"
-				decoding="async"
+				sizes="(max-width: 768px) 27vw, 282px"
 			/>
 		</div>
 		<div class="triptych-center photo-frame">
-			<img
-				loading="lazy"
+			<ResponsivePhoto
 				src="/assets/images/portfolio/featured-clara-aj.webp"
 				alt="Clara and AJ engagement portrait at Montalvo Arts Center in Saratoga"
 				width="800"
 				height="1203"
-				decoding="async"
+				sizes="(max-width: 768px) 39vw, 313px"
 			/>
 		</div>
 		<div class="triptych-right photo-frame">
-			<img
-				loading="lazy"
+			<ResponsivePhoto
 				src="/assets/images/portfolio/featured-anna-adam.webp"
 				alt="Anna and Adam golden hour engagement session at Gliderport in La Jolla"
 				width="800"
 				height="1200"
-				decoding="async"
+				sizes="(max-width: 768px) 28vw, 289px"
 			/>
 		</div>
 		<a class="btn btn-primary about-triptych-btn" href="/portfolio/">Portfolio</a>

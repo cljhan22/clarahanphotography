@@ -1,6 +1,7 @@
 <script lang="ts">
 	import CtaBanner from '#lib/components/CtaBanner.svelte';
 	import Masonry from '#lib/components/Masonry.svelte';
+	import ResponsivePhoto from '#lib/components/ResponsivePhoto.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import TabBar from '#lib/components/TabBar.svelte';
 	import { couples, graduates } from './galleries.ts';
@@ -29,13 +30,13 @@
 	<div class="stage">
 		<a class="story-card story-card-link story-anna" href="/anna-adam/">
 			<div class="photo-frame">
-				<img
+				<ResponsivePhoto
 					src="/assets/images/portfolio/featured-anna-adam.webp"
 					alt="Anna and Adam golden hour engagement session at Gliderport, La Jolla"
 					width="800"
 					height="1200"
-					fetchpriority="high"
-					decoding="async"
+					sizes="(max-width: 768px) 79vw, 273px"
+					priority
 				/>
 			</div>
 			<h2 class="story-card-title">Anna &amp; Adam</h2>
@@ -44,13 +45,13 @@
 
 		<div class="story-card story-clara">
 			<div class="crop-frame" style="--cw: 100cqw; --ar: 0.665; --cx: 0.5; --cy: 1;">
-				<img
+				<ResponsivePhoto
 					src="/assets/images/portfolio/featured-clara-aj.webp"
 					alt="Clara and AJ engagement portrait at Montalvo Arts Center in Saratoga"
 					width="800"
 					height="1203"
-					fetchpriority="high"
-					decoding="async"
+					sizes="(max-width: 768px) 79vw, 338px"
+					priority
 				/>
 			</div>
 			<h2 class="story-card-title">Clara &amp; AJ</h2>
@@ -59,13 +60,13 @@
 
 		<a class="story-card story-card-link story-mordecai" href="/mordecai-jessica/">
 			<div class="photo-frame">
-				<img
+				<ResponsivePhoto
 					src="/assets/images/portfolio/featured-mordecai-jessica.webp"
 					alt="Mordecai and Jessica coastal engagement session at Mori Point, Pacifica"
 					width="800"
 					height="1200"
-					fetchpriority="high"
-					decoding="async"
+					sizes="(max-width: 768px) 79vw, 267px"
+					priority
 				/>
 			</div>
 			<h2 class="story-card-title">Mordecai &amp; Jessica</h2>
@@ -74,13 +75,12 @@
 
 		<a class="story-card story-card-link story-rebecca" href="/rebecca-william/">
 			<div class="photo-frame">
-				<img
-					loading="lazy"
+				<ResponsivePhoto
 					src="/assets/images/portfolio/featured-rebecca-william.webp"
 					alt="Rebecca and William coastal elopement at Windansea Beach, La Jolla"
 					width="800"
 					height="1200"
-					decoding="async"
+					sizes="(max-width: 768px) 79vw, 249px"
 				/>
 			</div>
 			<h2 class="story-card-title">Rebecca &amp; William</h2>
@@ -89,13 +89,12 @@
 
 		<a class="story-card story-card-link story-nikki" href="/steve-nikki/">
 			<div class="photo-frame">
-				<img
-					loading="lazy"
+				<ResponsivePhoto
 					src="/assets/images/portfolio/featured-nikki-steve.webp"
 					alt="Nikki and Steve intimate wedding at The Perry House in Monterey"
 					width="800"
 					height="1200"
-					decoding="async"
+					sizes="(max-width: 768px) 79vw, 252px"
 				/>
 			</div>
 			<h2 class="story-card-title">Nikki &amp; Steve</h2>

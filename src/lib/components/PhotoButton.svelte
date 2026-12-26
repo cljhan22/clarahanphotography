@@ -2,16 +2,16 @@
 <script lang="ts">
 	import { openLightbox } from '#lib/state/lightbox.svelte.ts';
 	import type { Photo } from '#lib/types.ts';
+	import ResponsivePhoto from './ResponsivePhoto.svelte';
 
-	let { photos, index }: { photos: Photo[]; index: number } = $props();
+	let { photos, index, sizes }: { photos: Photo[]; index: number; sizes: string } = $props();
 	const photo = $derived(photos[index]);
 </script>
 
 <button type="button" class="masonry-item" onclick={() => openLightbox(photos, index)}>
-	<img
-		loading={photo.priority ? undefined : 'lazy'}
-		fetchpriority={photo.priority ? 'high' : undefined}
-		decoding="async"
+	<ResponsivePhoto
+		{sizes}
+		priority={photo.priority}
 		src={photo.src}
 		alt={photo.alt}
 		width={photo.width}

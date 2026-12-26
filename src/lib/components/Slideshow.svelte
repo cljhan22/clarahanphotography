@@ -1,14 +1,17 @@
 <!-- Auto-crossfading slideshow. Stays on the first slide for reduced-motion users. -->
 <script lang="ts">
 	import type { Photo } from '#lib/types.ts';
+	import ResponsivePhoto from './ResponsivePhoto.svelte';
 
 	interface Props {
 		slides: Photo[];
+		/** Displayed width, as for `<img sizes>`. */
+		sizes: string;
 		interval?: number;
 		class?: string;
 	}
 
-	let { slides, interval = 4000, class: className }: Props = $props();
+	let { slides, sizes, interval = 4000, class: className }: Props = $props();
 	let active = $state(0);
 
 	$effect(() => {
@@ -22,11 +25,11 @@
 
 <div class={[className, 'slideshow']}>
 	{#each slides as slide, i (slide.src)}
-		<img
+		<ResponsivePhoto
 			class={['slide', i === active && 'is-active']}
-			loading={slide.priority ? undefined : 'lazy'}
-			fetchpriority={slide.priority ? 'high' : undefined}
-			decoding="async"
+			{sizes}
+			priority={slide.priority}
+			fade={false}
 			src={slide.src}
 			alt={slide.alt}
 			width={slide.width}

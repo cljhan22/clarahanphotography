@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import ResponsivePhoto from './ResponsivePhoto.svelte';
 	import { ariaCurrent, EMAIL, INSTAGRAM_URL, navLinks } from '#lib/data/site.ts';
 
 	const tiles = Array.from(
@@ -24,7 +25,9 @@
 
 	<div class="footer-strip" aria-label="Portfolio highlights">
 		{#each tiles as src (src)}
-			<div class="footer-tile"><img loading="lazy" decoding="async" {src} alt="" /></div>
+			<div class="footer-tile">
+				<ResponsivePhoto {src} alt="" sizes="(max-width: 768px) 39vw, 125px" />
+			</div>
 		{/each}
 	</div>
 

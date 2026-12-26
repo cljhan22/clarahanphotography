@@ -51,12 +51,14 @@
 			<ArticleFigure
 				{photos}
 				index={0}
+				width={502}
 				caption="Golden hour on the headlands overlooking the Pacifica coast."
 			/>
 
 			<ArticleFigure
 				{photos}
 				index={1}
+				width={502}
 				caption="Walking hand in hand along the cliffside trail in warm coastal light."
 			/>
 		</div>
@@ -136,12 +138,14 @@
 			<ArticleFigure
 				{photos}
 				index={2}
+				width={472}
 				caption="A tender pause right on the bluff overlooking the Pacifica coves."
 			/>
 
 			<ArticleFigure
 				{photos}
 				index={3}
+				width={472}
 				caption="Warm late-day sunlight catching the coastal hills during the ring moment."
 			/>
 		</div>
@@ -246,18 +250,21 @@
 			<ArticleFigure
 				{photos}
 				index={4}
+				width={322}
 				caption="Big smiles along the iconic wooden steps leading up the Mori Point hillside."
 			/>
 
 			<ArticleFigure
 				{photos}
 				index={5}
+				width={308}
 				caption="A favorite quiet stop at the weathered coastal trail bench."
 			/>
 
 			<ArticleFigure
 				{photos}
 				index={6}
+				width={316}
 				caption="Adding a cozy white cardigan as the breeze picked up overlooking Pacifica Pier."
 			/>
 		</div>
@@ -299,12 +306,14 @@
 			<ArticleFigure
 				{photos}
 				index={7}
+				width={472}
 				caption="Last rays of sunset light settling over the grassy headlands."
 			/>
 
 			<ArticleFigure
 				{photos}
 				index={8}
+				width={472}
 				caption="Pure joy overlooking the sunlit coves of Pacifica."
 			/>
 		</div>

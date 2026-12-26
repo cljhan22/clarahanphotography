@@ -1,5 +1,6 @@
 <script lang="ts">
 	import ParallaxBanner from '#lib/components/ParallaxBanner.svelte';
+	import ResponsivePhoto from '#lib/components/ResponsivePhoto.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { seo } from './seo.ts';
 </script>
@@ -44,13 +45,12 @@
 			class="services-couples-photo crop-frame"
 			style="--cw: 105.426cqw; --ar: 0.66667; --cx: 0.5; --cy: 0.55348;"
 		>
-			<img
-				loading="lazy"
+			<ResponsivePhoto
 				src="/assets/images/services/couples.webp"
 				alt="Bay Area couples and engagement session photographed by Clara Han"
 				width="800"
 				height="1200"
-				decoding="async"
+				sizes="(max-width: 768px) 93vw, 408px"
 			/>
 		</div>
 
@@ -88,33 +88,30 @@
 
 		<div class="services-grad-collage">
 			<div class="services-grad-main photo-frame">
-				<img
-					loading="lazy"
+				<ResponsivePhoto
 					src="/assets/images/services/grad-main.webp"
 					alt="Bay Area college graduate portrait in natural light"
 					width="800"
 					height="1156"
-					decoding="async"
+					sizes="(max-width: 768px) 66vw, 403px"
 				/>
 			</div>
 			<div class="services-grad-top photo-frame">
-				<img
-					loading="lazy"
+				<ResponsivePhoto
 					src="/assets/images/services/grad-top.webp"
 					alt="Graduation celebration cap, gown, and stole portrait"
 					width="800"
 					height="1200"
-					decoding="async"
+					sizes="(max-width: 768px) 37vw, 225px"
 				/>
 			</div>
 			<div class="services-grad-side photo-frame">
-				<img
-					loading="lazy"
+				<ResponsivePhoto
 					src="/assets/images/services/grad-side.webp"
 					alt="Campus graduation portrait session in California"
 					width="800"
 					height="1200"
-					decoding="async"
+					sizes="(max-width: 768px) 32vw, 173px"
 				/>
 			</div>
 		</div>

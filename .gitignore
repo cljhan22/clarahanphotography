@@ -22,3 +22,7 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Web-sized photo copies, made by scripts/optimize-images.js
+/static/assets/optimized
+/src/lib/data/photo-manifest.json

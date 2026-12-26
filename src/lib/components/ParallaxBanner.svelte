@@ -1,6 +1,7 @@
 <!-- Full-bleed photo banner whose background drifts gently as the page scrolls. -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { photoSources } from '#lib/photos.ts';
 	import type { Photo } from '#lib/types.ts';
 
 	interface Props {
@@ -10,6 +11,8 @@
 	}
 
 	let { image, class: className, children }: Props = $props();
+
+	const sources = $derived(photoSources(image.src));
 
 	let banner: HTMLDivElement;
 	let background: HTMLImageElement;
@@ -51,6 +54,10 @@
 		class="parallax-bg"
 		loading={image.priority ? undefined : 'lazy'}
 		fetchpriority={image.priority ? 'high' : undefined}
+		decoding="async"
+		sizes="(max-width: 768px) 300vw, 120vw"
+		srcset={sources?.srcset}
+		style:background-color={sources?.color}
 		src={image.src}
 		alt=""
 		width={image.width}

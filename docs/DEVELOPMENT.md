@@ -31,6 +31,10 @@ npm run preview   # serve the build locally
 2. Copy a file in `src/lib/data/couples/`, edit it, and register it in `index.ts`.
 3. Link to it from the portfolio page and add it to `static/sitemap.xml`.
 
+## Photos
+
+Put full-quality photos (about 1200px wide or larger) in `static/assets/images/`. Smaller copies are made automatically by `scripts/optimize-images.js`, and each visitor downloads the size that fits their screen. The fullscreen viewer always shows the original.
+
 ## Contact form
 
 Inquiries are emailed through [Web3Forms](https://web3forms.com). The access key is in `src/routes/contact/send-inquiry.ts`; it is meant to be public. To change which inbox receives inquiries, create a new key with that address and replace it there.
