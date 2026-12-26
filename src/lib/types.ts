@@ -39,7 +39,7 @@ export interface Couple {
 	tagline: string;
 	photos: Photo[];
 	/** Indexes into `photos` for each masonry column. */
-	columns: number[][];
+	columns?: number[][];
 	/** Path of the matching blog story, if there is one. */
 	story?: { href: string; label: string };
 	seo: SeoData;

@@ -35,7 +35,7 @@
 		<h2>Anna &amp; Adam</h2>
 		<p>Gliderport, La Jolla</p>
 	</a>
-	<div class="featured-story">
+	<a class="featured-story" href="/clara-aj/">
 		<ResponsivePhoto
 			src="/assets/images/couples/cta-bg.webp"
 			alt="Clara and AJ beneath the arches of a villa"
@@ -44,7 +44,7 @@
 		/>
 		<h2>Clara &amp; AJ</h2>
 		<p>Montalvo Arts Center, Saratoga</p>
-	</div>
+	</a>
 	<a class="featured-story" href="/mordecai-jessica/">
 		<ResponsivePhoto
 			src="/assets/images/portfolio/featured-mordecai-jessica.webp"
