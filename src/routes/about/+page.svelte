@@ -95,8 +95,8 @@
 	</div>
 	<div class="about-panel" role="tabpanel" hidden={active !== 'approach'}>
 		<ResponsivePhoto
-			src="/assets/images/about/tab-approach.webp"
-			alt="Long table set with linen, glassware and autumn flowers"
+			src="/assets/images/couples/sn-06.webp"
+			alt="Wedding reception tables with white linen, blue napkins and pink flowers at The Perry House"
 			sizes="(max-width: 768px) 53vw, 505px"
 		/>
 		<div class="about-panel-words">

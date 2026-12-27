@@ -40,7 +40,6 @@ export const seo: SeoData = {
 			],
 			description:
 				'Bay Area photographer specializing in natural, timeless engagement sessions, couples portraits, intimate weddings, and graduation photography in South San Francisco, Pacifica, San Francisco, Berkeley, Santa Cruz, Monterey, San Diego, and across California.',
-			email: 'mailto:claraahan@gmail.com',
 			priceRange: '$$',
 			address: {
 				'@type': 'PostalAddress',

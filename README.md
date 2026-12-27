@@ -12,8 +12,7 @@
 
 <p>
 <a href="https://clarahanphotography.com">Website</a> &nbsp;·&nbsp;
-<a href="https://www.instagram.com/clarahanphotography/">Instagram</a> &nbsp;·&nbsp;
-<a href="mailto:claraahan@gmail.com">Email</a>
+<a href="https://www.instagram.com/clarahanphotography/">Instagram</a>
 </p>
 
 <br>

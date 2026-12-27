@@ -27,7 +27,6 @@ export const seo: SeoData = {
 			mainEntity: {
 				'@type': 'Organization',
 				name: 'Clara Han Photography',
-				email: 'mailto:claraahan@gmail.com',
 				url: 'https://clarahanphotography.com/'
 			}
 		},
