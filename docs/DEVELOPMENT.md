@@ -25,7 +25,6 @@ npm run preview   # serve the build locally
 - `static/`: images, fonts, `robots.txt`, `sitemap.xml`.
 - `src/routes/wall.ts`: the homepage photo wall, in order, with each photo's crop.
 - `archive/`: sections taken off the site, with steps for putting them back.
-- `original-site/`: the earlier plain HTML version, kept for reference. The SvelteKit site does not use it.
 
 ## Adding a couple gallery
 

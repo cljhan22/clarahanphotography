@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://clarahanphotography.com/sitemap.xml
