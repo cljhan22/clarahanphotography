@@ -5,7 +5,8 @@ export const slides: Photo[] = [
 	{
 		src: '/assets/images/home/hero-slide-1.webp',
 		alt: 'Studio portrait of a couple hiding a kiss behind red tulips',
-		priority: true
+		priority: true,
+		focus: '50% 100%'
 	},
 	{
 		src: '/assets/images/home/hero-slide-2.webp',
