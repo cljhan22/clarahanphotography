@@ -4,12 +4,17 @@
 -->
 <script lang="ts">
 	import type { HTMLImgAttributes } from 'svelte/elements';
+	import { cropStyle } from '#lib/crop.ts';
 	import { photoSources } from '#lib/photos.ts';
 
-	interface Props extends Omit<HTMLImgAttributes, 'srcset' | 'loading' | 'fetchpriority'> {
+	interface Props extends Omit<HTMLImgAttributes, 'srcset' | 'loading' | 'fetchpriority' | 'style'> {
 		src: string;
 		alt: string;
 		sizes: string;
+		/** Which part to keep when cropping, as for `object-position`. */
+		focus?: string;
+		/** Enlarges the photo inside its frame. 1 just fills it. */
+		zoom?: number;
 		/** Above the fold: fetch right away instead of lazy-loading. */
 		priority?: boolean;
 		/** Set to false where the stylesheet already animates the photo's opacity. */
@@ -20,6 +25,8 @@
 		src,
 		alt,
 		sizes,
+		focus,
+		zoom = 1,
 		priority = false,
 		fade = !priority,
 		width,
@@ -28,6 +35,10 @@
 	}: Props = $props();
 
 	const sources = $derived(photoSources(src));
+	/** An enlarged photo needs a larger file to stay sharp. */
+	const zoomedSizes = $derived(
+		zoom > 1 ? sizes.replace(/\S+(?=,|$)/g, (width) => `calc(${width} * ${zoom})`) : sizes
+	);
 
 	/** Fades the photo in once it has loaded. Without JavaScript it simply appears. */
 	function fadeIn(img: HTMLImageElement) {
@@ -57,7 +68,8 @@
 	loading={priority ? undefined : 'lazy'}
 	fetchpriority={priority ? 'high' : undefined}
 	decoding="async"
-	{sizes}
+	sizes={zoomedSizes}
+	style={cropStyle(focus, zoom)}
 	srcset={sources?.srcset}
 	{src}
 	{alt}

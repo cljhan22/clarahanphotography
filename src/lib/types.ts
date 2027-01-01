@@ -9,6 +9,8 @@ export interface Photo {
 	ratio?: number;
 	/** Which part to keep when cropping, as for `object-position`. */
 	focus?: string;
+	/** Enlarges the photo inside its frame. 1, the default, just fills it. */
+	zoom?: number;
 	/** Small caption underneath, and the page it leads to. */
 	caption?: string;
 	href?: string;

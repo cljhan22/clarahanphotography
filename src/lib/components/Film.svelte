@@ -13,6 +13,7 @@
 		alt,
 		ratio,
 		focus,
+		zoom,
 		priority,
 		sizes = '(max-width: 768px) 44vw, 370px'
 	}: Props = $props();
@@ -22,5 +23,5 @@
 </script>
 
 <span class="film" style:aspect-ratio={ratio ?? natural}>
-	<ResponsivePhoto {src} {alt} {sizes} {priority} style={focus && `object-position: ${focus}`} />
+	<ResponsivePhoto {src} {alt} {sizes} {priority} {focus} {zoom} />
 </span>

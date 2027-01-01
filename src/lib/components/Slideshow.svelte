@@ -34,7 +34,8 @@
 			fade={false}
 			src={slide.src}
 			alt={slide.alt}
-			style={slide.focus && `object-position: ${slide.focus}`}
+			focus={slide.focus}
+			zoom={slide.zoom}
 			width={slide.width}
 			height={slide.height}
 		/>

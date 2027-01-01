@@ -15,7 +15,8 @@
 <section class="home-hero">
 	<Slideshow class="home-hero-left" {slides} sizes="(max-width: 768px) 80vw, 45vw" />
 	<div class="home-hero-right">
-		<ResponsivePhoto style="object-position: 50% 70%"
+		<ResponsivePhoto zoom={1.06}
+			focus="43.5% 100%"
 			src="/assets/images/home/hero-right.webp"
 			alt="Clara and AJ holding hands, her satin gown beside his dark suit, in black and white"
 			sizes="(max-width: 768px) 80vw, 45vw"
