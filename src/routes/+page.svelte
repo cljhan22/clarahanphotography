@@ -26,6 +26,7 @@
 		<span class="home-hero-mark" aria-hidden="true"></span>
 		<h1>Bay Area Photographer</h1>
 		<p>A refined perspective on modern romance and timeless storytelling</p>
+		<a class="btn btn-light" href="/contact/">Let's Connect</a>
 	</div>
 </section>
 
