@@ -2,7 +2,6 @@
 	import ArticleFigure from '#lib/components/ArticleFigure.svelte';
 	import CtaBanner from '#lib/components/CtaBanner.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { faqs } from './faqs.ts';
 	import { photos } from './photos.ts';
 	import { seo } from './seo.ts';
 </script>
@@ -225,11 +224,10 @@
 				After reaching the peak of the headlands, we spent the next hour wandering along the bluffs, shooting as many candid moments as possible. I also do my best to guide couples through posing ideas or recreate any visuals the couple may be hoping for.
 			</p>
 			<p>
-				When the classic Pacifica breeze began cooling down near the end of golden hour, Jessica
-				slipped on a soft white knit cardigan—a simple layer that kept her comfortable while staying
-				effortlessly cohesive with their palette. That balance of ease, movement, and genuine
-				connection is what makes their photos feel so alive. You can see all fifteen highlights over
-				in <a href="/mordecai-jessica/">Mordecai &amp; Jessica's full Mori Point gallery</a>.
+				As the sun sets, it's always a good idea to have a jacket if it gets chilly. Luckily for
+				Mordecai and Jessica, the weather brought perfect conditions that allowed us to have a golden
+				shoot. You can see the highlights over in
+				<a href="/mordecai-jessica/">Mordecai &amp; Jessica's full Mori Point gallery</a>.
 			</p>
 		</div>
 	</section>
@@ -258,55 +256,6 @@
 
 	<!-- Body Part 5: Planning Tips -->
 	<section class="band">
-		<div class="article-prose">
-			<h2>Tips for Planning Your Own Mori Point Engagement Photos</h2>
-			<p>
-				If Mori Point is on your shortlist for engagement photos or a surprise coastal proposal near
-				San Francisco, here are a few practical reminders I share with all of my Bay Area couples:
-			</p>
-			<ul class="article-tips">
-				<li>
-					<strong>Time your arrival around sunset:</strong> Plan to park about 90 minutes before sunset
-					so you have plenty of breathing room for the neighborhood walk and can catch the softest golden
-					light on the bluffs.
-				</li>
-				<li>
-					<strong>Expect Pacifica's microclimate:</strong> Even when South San Francisco or San Mateo
-					is warm and sunny, coastal winds pick up quickly at Mori Point. Bring a neutral sweater, jacket,
-					or wrap that complements your outfit between shots.
-				</li>
-				<li>
-					<strong>Choose neutral, breezy fabrics:</strong> Whites, creams, soft denim, and earth tones
-					photograph timelessly against Mori Point's golden grasses and blue-grey ocean. Flowing fabrics
-					also catch the ocean breeze beautifully.
-				</li>
-				<li>
-					<strong>Stay on established trails:</strong> Mori Point is home to delicate coastal habitats
-					and seasonal wildflowers—sticking to marked paths keeps the bluffs pristine for everyone to
-					enjoy.
-				</li>
-			</ul>
-			<p>
-				Dreaming of a relaxed, storytelling-centered engagement session along the Bay Area coast?
-				Take a look at my <a href="/services/">
-					Couples &amp; Engagements photography collections
-				</a>, browse more recent sessions in my <a href="/portfolio/">portfolio</a>, or
-				<a href="/contact/">reach out here</a> to start planning your date together.
-			</p>
-		</div>
-	</section>
-
-	<!-- FAQ Section -->
-	<section class="band article-faq" aria-labelledby="mori-point-faq-heading">
-		<h2 id="mori-point-faq-heading" class="heading">Mori Point Engagement Photo FAQs</h2>
-		<div class="faq-list">
-			{#each faqs as { question, answer }, i (question)}
-				<details class="faq-item" open={i === 0}>
-					<summary>{question}</summary>
-					<p class="faq-answer">{answer}</p>
-				</details>
-			{/each}
-		</div>
 	</section>
 
 	<!-- Continue Exploring Bar -->

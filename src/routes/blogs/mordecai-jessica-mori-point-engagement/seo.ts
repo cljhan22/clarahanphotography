@@ -1,5 +1,4 @@
 import type { SeoData } from '#lib/types.ts';
-import { faqs } from './faqs.ts';
 
 export const seo: SeoData = {
 	title: 'Mori Point Engagement Photos, Parking & Trail | Clara Han',
@@ -87,15 +86,6 @@ export const seo: SeoData = {
 					addressCountry: 'US'
 				}
 			}
-		},
-		{
-			'@type': 'FAQPage',
-			'@id': 'https://clarahanphotography.com/blogs/mordecai-jessica-mori-point-engagement/#faq',
-			mainEntity: faqs.map(({ question, answer }) => ({
-				'@type': 'Question',
-				name: question,
-				acceptedAnswer: { '@type': 'Answer', text: answer }
-			}))
 		},
 		{
 			'@type': 'BreadcrumbList',
