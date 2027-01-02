@@ -11,7 +11,7 @@
 <!-- Opening banner -->
 <section class="services-hero-wrap">
 	<div class="banner services-hero">
-		<ResponsivePhoto focus="54% 100%" src="/assets/images/uploads/k-s-proposal-at-garrapata-state-park-96.webp" alt="" sizes="(max-width: 768px) 310vw, 100vw" priority />
+		<ResponsivePhoto focus="54% 100%" src="/assets/images/services/hero-bg.webp" alt="" sizes="(max-width: 768px) 310vw, 100vw" priority />
 		<span class="services-mark" aria-hidden="true"></span>
 		<h1 class="heading">Photography Collections</h1>
 		<p>
@@ -33,9 +33,9 @@
 		alt="Mordecai and Jessica cheek to cheek above the ocean at their Pacifica engagement session"
 		sizes="50vw"
 	/>
-	<ResponsivePhoto
-		src="/assets/images/home/hero-slide-6.webp"
-		alt="Clara and AJ looking up from a curved brick staircase at Montalvo Arts Center"
+	<ResponsivePhoto focus="50% 50%"
+		src="/assets/images/uploads/k-s-proposal-at-garrapata-state-park-49.webp"
+		alt="A couple embracing looking out into the sunset after a proposal."
 		sizes="50vw"
 	/>
 </section>
