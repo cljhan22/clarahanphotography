@@ -142,27 +142,18 @@
 	<!-- Body Part 2: Neighborhood Parking -->
 	<section class="band">
 		<div class="article-prose">
-			<h2>Parking Around the Neighborhood at Mori Point</h2>
-			<p>
-				One of the first questions couples ask when planning an <strong>engagement session</strong> is routing to the destination and knowing what to expect ahead of time for a stress-free session.
-			</p>
+			<h2>Arriving to your engagement session</h2>
 			<p>
 				Right off Highway 1 near the Mori Point entrance (by Bradford Way and Old Mori Rd), there is a small trailhead parking area. Though it only holds roughly eight to ten vehicles, there is plenty of residential parking nearby. Even on the most popular days, Friday or Saturday evenings, you can almost always find an open spot a block or two away.
 			</p>
-			<h3>Arriving to your Engagement Session</h3>
 			<p>
-				To allow for ample time, I often suggest couples to arrive 2 hours before sunset. This way, you are given plenty of time to enjoy the trail, not feel rushed, and make any last minute touch ups or restroom breaks. Before the day of your shoot, here are some thing to take into consideration:
+				To allow for ample time, I often suggest couples to arrive 90 minutes before sunset. This way, you are given plenty of time to enjoy the trail, not feel rushed, and make any last minute touch ups or restroom breaks. Before the day of your shoot, here are some thing to take into consideration:
 			</p>
 			<ul class="article-tips">
 				<li>
 					<strong>Build in a 10-minute parking buffer:</strong> Arriving slightly early gives you plenty
 					of time to circle Bradford Way or Mori Point Road, grab your shoes and layers from the trunk,
 					and walk in without watching the clock.
-				</li>
-				<li>
-					<strong>Be kind to the neighborhood:</strong> Since these are quiet residential streets, double-check
-					posted curb signs, leave generous clearance around homeowners' driveways, and keep doors and
-					conversation low-key when returning after sunset.
 				</li>
 				<li>
 					<strong>Pin your meeting spot ahead of time:</strong> Cell reception near the highway and trailhead
@@ -185,23 +176,12 @@
 			</p>
 			<h3>What the Trail Terrain Feels Like</h3>
 			<p>
-				The walk begins on wide, mostly flat dirt paths bordered by coastal scrub and wooden
-				boardwalks before gently climbing toward the headlands. As you approach the point, you can
-				choose between the wider, gradual dirt grade along Old Mori Road or the famous wooden <strong>
-					Bootlegger's Steps
-				</strong> that wind straight up the green hillside. Both paths reward you with jaw-dropping 360-degree
-				ocean views at the top—and the steps themselves make an unforgettable portrait backdrop on the
-				way back down!
+				The walk begins on wide, mostly flat dirt paths bordered by coastal scrub and wooden boardwalks before a steep incline of stairs leading you toward the headlands. The staircase may be a bit tiring, but it reward you with an amazing view at the top, especially during sunrise or sunset.
 			</p>
 			<p>
-				Because the dirt paths can be dusty and slightly uneven, comfortable footwear is key. Mordecai and Jessica leaned right into the relaxed coastal feel by wearing sneakers—which not only made navigating the trail and wooden steps effortless, but also looked completely natural and timeless with Jessica's white sundress and Mordecai's button-down. If you prefer wearing heels or dress shoes for certain portraits, I always suggest hiking in sneakers or flats and packing your second pair in a tote bag to slip on at the overlook.
+				Because the dirt paths can be dusty and slightly uneven, comfortable footwear is key. Wearing sneakers is highly recommended, but if you prefer wearing heels or dress shoes for certain portraits, I would suggest hiking in sneakers and packing your second pair of shoes for a quick change.
 			</p>
 
-			<blockquote class="article-quote">
-				“Between the easy ten-minute walk from the neighborhood and the way the sunset lights up the
-				Pacifica cliffs, Mori Point gives you space to laugh, slow down, and truly soak in your
-				engagement.”
-			</blockquote>
 		</div>
 	</section>
 
@@ -239,17 +219,10 @@
 		<div class="article-prose">
 			<h2>Inside Mordecai &amp; Jessica's Golden Hour Session</h2>
 			<p>
-				From the very first minute we stepped onto the grassy headland, Mordecai and Jessica brought
-				the warmest, most contagious energy. As the sun dipped lower over the Pacific Ocean, the
-				entire hillside shifted into rich shades of honey and gold—backlighting the soft movement of
-				Jessica's white dress and illuminating the rugged cliffs behind them.
+				As we walked towards the top of the stairs, we stopped along the trail to capture a variety of backdrops. Pictures at sunset versus an hour before can look drastically different and can be nice to have different tones and feelings throughout your gallery.
 			</p>
 			<p>
-				Capturing Mordecai dropping to one knee as Jessica covered her face in pure joy was the kind
-				of fleeting, honest moment I never take for granted. Right after the ring went on, we spent
-				the next hour wandering gently along the bluff—catching lifted hugs, candid twirls against
-				the shimmering water, quiet moments sitting side by side holding hands in the grass, and
-				joyful laughter all the way back toward the wooden steps and trail bench.
+				After reaching the peak of the headlands, we spent the next hour wandering along the bluffs, shooting as many candid moments as possible. I also do my best to guide couples through posing ideas or recreate any visuals the couple may be hoping for.
 			</p>
 			<p>
 				When the classic Pacifica breeze began cooling down near the end of golden hour, Jessica
