@@ -57,6 +57,9 @@ button[aria-pressed='true'],
 	border-color: var(--ink);
 	color: var(--cream);
 }
+#page {
+	width: 190px;
+}
 .group {
 	display: flex;
 }
@@ -75,12 +78,23 @@ button[aria-pressed='true'],
 	margin-left: auto;
 	color: #6b5f58;
 }
-#hint {
-	margin: 0;
-	padding: 7px 16px;
-	text-align: center;
+#hint-bar {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	min-height: 42px;
+	padding: 3px 16px;
 	background: #fff;
 	border-bottom: 1px solid var(--line);
+}
+#hint {
+	margin: 0;
+}
+#delete {
+	flex: none;
+	color: #8c2d2d;
+	border-color: #8c2d2d;
 }
 #stage {
 	flex: 1;
@@ -206,7 +220,21 @@ input[type='range'] {
 	align-content: start;
 	padding: 4px 18px 18px;
 }
-#library-grid button {
+#library-grid .cell {
+	position: relative;
+	display: grid;
+}
+#library-grid .discard {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	height: auto;
+	min-height: 0;
+	padding: 4px 9px;
+	font-size: 12px;
+	color: #8c2d2d;
+}
+#library-grid .pick {
 	padding: 0;
 	height: 180px;
 	overflow: hidden;
@@ -220,11 +248,132 @@ input[type='range'] {
 #library-grid p {
 	grid-column: 1 / -1;
 }
+#add {
+	width: min(920px, 92vw);
+	max-width: none;
+	max-height: 88vh;
+	padding: 0;
+	overflow: hidden;
+}
+#add[open] {
+	display: flex;
+	flex-direction: column;
+}
+#add .library-head h2 {
+	flex: 1;
+}
+.add-body {
+	flex: 1;
+	min-height: 0;
+	overflow: auto;
+	padding: 4px 18px 18px;
+}
+#add-drop {
+	padding: 26px;
+	text-align: center;
+	border: 2px dashed var(--line);
+	border-radius: 6px;
+}
+#add-drop.over {
+	border-color: var(--accent);
+	background: #fff;
+}
+#add-drop p {
+	margin: 0 0 12px;
+}
+#add-chosen {
+	display: grid;
+	gap: 16px;
+	margin-top: 16px;
+}
+.add-count {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+#add-count {
+	margin-right: auto;
+}
+#add-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+	gap: 12px;
+	max-height: 42vh;
+	overflow: auto;
+	padding: 3px;
+}
+.add-item {
+	display: grid;
+	gap: 6px;
+}
+.add-item button {
+	position: relative;
+	height: 150px;
+	padding: 0;
+	overflow: hidden;
+	font-size: 12px;
+	overflow-wrap: anywhere;
+	opacity: 0.45;
+	background: #fff;
+	color: var(--ink);
+}
+.add-item button[aria-pressed='true'] {
+	opacity: 1;
+	outline: 3px solid var(--accent);
+}
+.add-item button[aria-pressed='true']::after {
+	content: '✓';
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	width: 22px;
+	line-height: 22px;
+	border-radius: 50%;
+	background: var(--accent);
+	color: #fff;
+}
+.add-item canvas {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+.add-item input,
+.add-alt input {
+	width: 100%;
+	font: inherit;
+	padding: 6px 8px;
+	border: 1px solid var(--line);
+	border-radius: 4px;
+}
+.add-item input {
+	font-size: 12px;
+}
+.add-fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+#add-note {
+	margin: 0;
+	color: #6b5f58;
+}
+/* Going to the library, there's nothing to place or describe yet. */
+#add.to-library :is(#add-where, .add-alt, .add-item input) {
+	display: none;
+}
+#add:not(.to-library) #add-note {
+	display: none;
+}
+.add-alt {
+	display: grid;
+	gap: 6px;
+}
 #toast {
-	z-index: 3;
 	position: fixed;
-	bottom: 24px;
-	left: 50%;
+	inset: auto auto 24px 50%;
+	margin: 0;
+	border: 0;
 	transform: translateX(-50%);
 	max-width: min(560px, 90vw);
 	padding: 12px 20px;

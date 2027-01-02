@@ -11,12 +11,16 @@ import { promisify } from 'node:util';
 import sharp from 'sharp';
 import {
 	EditError,
+	addPhotos,
 	editPhoto,
 	editText,
+	galleries,
 	move,
 	moveSection,
 	photoLibrary,
 	readMoves,
+	removeThing,
+	siteText,
 	swapPhotos
 } from './source.js';
 
@@ -27,7 +31,7 @@ const PAGES = {
 	'/editor/editor.css': 'editor.css'
 };
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
-const EDITS = { text: editText, move, section: moveSection, photos: swapPhotos, photo: editPhoto };
+const EDITS = { text: editText, move, section: moveSection, photos: swapPhotos, photo: editPhoto, add: addPhotos, remove: removeThing };
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
 
 export function websiteEditor() {
@@ -85,9 +89,23 @@ export function websiteEditor() {
 				return {};
 			}
 
+			/** What publishing covers: everything but uploaded photos that aren't on the site. */
+			async function publishable() {
+				const uploads = 'static/assets/images/uploads/';
+				const waiting = (
+					await git('ls-files', '-z', '--others', '--exclude-standard', '--', uploads)
+				).split('\0');
+				if (!waiting[0]) return ['src', 'static'];
+				const text = await siteText(root);
+				const unused = waiting.filter((file) => file && !text.includes(file.replace('static', '')));
+				return ['src', 'static', ...unused.map((file) => `:(exclude,literal)${file}`)];
+			}
+
 			async function status() {
 				const [changed, ahead] = await Promise.all([
-					git('status', '--porcelain', '--', 'src', 'static'),
+					publishable().then((files) =>
+						git('status', '--porcelain', '--untracked-files=all', '--', ...files)
+					),
 					git('rev-list', '--count', '@{upstream}..HEAD').catch(() => '0')
 				]);
 				return {
@@ -124,9 +142,10 @@ export function websiteEditor() {
 						'GitHub has newer changes than this Mac. They need combining before you publish.'
 					);
 				}
-				if (await git('status', '--porcelain', '--', 'src', 'static')) {
-					await git('add', '--', 'src', 'static');
-					await git('commit', '-m', 'Update website content', '--', 'src', 'static');
+				const files = await publishable();
+				if (await git('status', '--porcelain', '--untracked-files=all', '--', ...files)) {
+					await git('add', '--', ...files);
+					await git('commit', '-m', 'Update website content', '--', ...files);
 				}
 				try {
 					await git('push', 'origin', 'main');
@@ -155,8 +174,11 @@ export function websiteEditor() {
 				};
 			}
 
+			const optimize = () =>
+				run(process.execPath, ['scripts/optimize-images.js'], { cwd: root, maxBuffer: 1e8 });
+
 			/** Adds a photo from this Mac. The original file is left alone. */
-			async function upload({ name, data }) {
+			async function upload({ name, data, more }) {
 				let photo = Buffer.from(data, 'base64');
 				if (/\.hei[cf]$/i.test(name)) {
 					// iPhone photos: macOS can read them, the image library can't.
@@ -200,14 +222,35 @@ export function websiteEditor() {
 					await rm(path.join(folder, file), { force: true });
 					throw new EditError("That file couldn't be opened as a photo. JPG and PNG work best.");
 				}
-				await run(process.execPath, ['scripts/optimize-images.js'], { cwd: root });
+				// When several are coming, the web sizes are made once at the end.
+				if (!more) await optimize();
 				return { src: `/assets/images/uploads/${file}` };
 			}
 
+			/** Moves an unused upload to the Mac's Trash, where it can still be put back. */
+			async function discard({ src }) {
+				if (!/^\/assets\/images\/uploads\/[\w-]+\.webp$/.test(src)) throw new Error('Bad photo');
+				if ((await siteText(root)).includes(src)) {
+					throw new EditError('That photo is on your website. Replace or delete it there first.');
+				}
+				if (JSON.stringify([undo, redo]).includes(src)) {
+					throw new EditError('Undo may still need that photo. Publish first, then delete it.');
+				}
+				await run('/usr/bin/trash', [path.join(root, 'static', src)]);
+				await optimize();
+				return { library: await photoLibrary(root) };
+			}
+
 			const actions = {
+				discard,
 				status: () => ({}),
 				library: async () => ({ library: await photoLibrary(root) }),
+				galleries: async () => ({ galleries: await galleries(root) }),
 				upload,
+				optimize: async () => {
+					await optimize();
+					return {};
+				},
 				publish,
 				undo: () => step(undo, redo),
 				redo: () => step(redo, undo)

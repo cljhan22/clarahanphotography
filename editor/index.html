@@ -17,6 +17,8 @@
 				<button data-mode="browse" aria-pressed="false">Preview</button>
 			</div>
 
+			<button id="add-open">Upload photos</button>
+
 			<div class="group" role="group" aria-label="Screen">
 				<button data-screen="computer" aria-pressed="true">Computer</button>
 				<button data-screen="phone" aria-pressed="false">Phone</button>
@@ -31,7 +33,10 @@
 			<button id="publish" class="primary" disabled>Publish</button>
 		</header>
 
-		<p id="hint"></p>
+		<div id="hint-bar">
+			<p id="hint"></p>
+			<button id="delete" hidden>Delete</button>
+		</div>
 		<main id="stage"><iframe id="site" title="Your website"></iframe></main>
 		<aside id="photo" aria-label="Edit photo" hidden>
 			<div class="photo-head">
@@ -55,14 +60,16 @@
 						<button data-shape="1.4">Wide</button>
 					</div>
 				</div>
+				<p id="photo-drag">Drag the photo on the page to move it inside its frame.</p>
+				<label id="photo-zoom">Zoom in or out <input type="range" min="1" max="4" step="0.01" /></label>
 				<label id="photo-y">Move the crop up or down <input type="range" min="0" max="100" /></label>
 				<label id="photo-x">Move the crop left or right <input type="range" min="0" max="100" /></label>
-				<p id="photo-whole">The whole photo is showing, so there's no crop to adjust.</p>
+				<p id="photo-whole">The whole photo is showing. Zoom in to move it around.</p>
 				<label id="photo-alt">
 					Description, for Google and people who can't see the photo
 					<textarea rows="3"></textarea>
 				</label>
-				<button id="photo-remove">Remove from this gallery</button>
+				<button id="photo-remove">Delete this photo</button>
 			</div>
 			<div class="photo-foot">
 				<button id="photo-cancel">Cancel</button>
@@ -73,13 +80,65 @@
 		<dialog id="library">
 			<div class="library-head">
 				<h2>Choose a photo</h2>
+				<div class="group" role="group" aria-label="Show">
+					<button data-shelf="uploads" aria-pressed="true">My uploads</button>
+					<button data-shelf="all" aria-pressed="false">All photos</button>
+				</div>
 				<input type="search" placeholder="Search, such as beach or Jessica" aria-label="Search photos" />
-				<button aria-label="Close">✕</button>
+				<button id="library-upload">Upload photos</button>
+				<button id="library-close" aria-label="Close">✕</button>
 			</div>
 			<div id="library-grid"></div>
 		</dialog>
 
-		<div id="toast" role="alert" hidden></div>
+		<dialog id="add" aria-labelledby="add-title">
+			<div class="library-head">
+				<h2 id="add-title">Upload photos</h2>
+				<button id="add-close" aria-label="Close">✕</button>
+			</div>
+			<div class="add-body">
+				<div id="add-drop">
+					<p>Drag photos or a whole folder here, or</p>
+					<button id="add-files">Choose photos</button>
+					<button id="add-folder">Choose a folder</button>
+					<input id="add-files-input" type="file" accept="image/*,.heic,.heif" multiple hidden />
+					<input id="add-folder-input" type="file" webkitdirectory hidden />
+				</div>
+				<div id="add-chosen" hidden>
+					<div class="add-count">
+						<span id="add-count"></span>
+						<button id="add-all">Select all</button>
+						<button id="add-none">Select none</button>
+					</div>
+					<div id="add-grid"></div>
+					<div class="add-fields">
+						<label>Put them in <select id="add-gallery"></select></label>
+						<label id="add-where">
+							Place them
+							<select id="add-place">
+								<option value="end">At the end</option>
+								<option value="start">At the beginning</option>
+							</select>
+						</label>
+					</div>
+					<p id="add-note">
+						They'll wait in your library. To use one, click any photo on your website, then Choose
+						another photo. Photos you haven't used stay on this Mac and are never published.
+					</p>
+					<label class="add-alt">
+						What do these photos show? For Google and people who can't see them. To describe one
+						differently, type under that photo.
+						<input id="add-alt" placeholder="Such as: Maya and Sam's engagement at Baker Beach" />
+					</label>
+				</div>
+			</div>
+			<div class="photo-foot">
+				<button id="add-cancel">Cancel</button>
+				<button id="add-save" class="primary" disabled>Upload photos</button>
+			</div>
+		</dialog>
+
+		<div id="toast" role="alert" popover="manual"></div>
 
 		<dialog id="confirm">
 			<h2>Publish your changes?</h2>

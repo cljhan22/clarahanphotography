@@ -56,6 +56,9 @@ development server, where text and photos are edited in place and things are dra
 - `editor/plugin.js` is a Vite plugin with `apply: 'serve'`, so the editor is never in the built site.
 - `editor/source.js` writes edits straight into the Svelte and data files under `src/`.
 - New photos are saved in `static/assets/images/uploads/`.
+- Upload photos puts a batch from Finder in the library, or straight into a gallery (`galleries` in
+  `editor/source.js`). Uploads that aren't used on the site are left out when publishing.
+- Delete edits the page's source, so Undo can restore it. Text in shared components can't be deleted.
 - Dragged positions are saved in `src/lib/styles/moves.css`, separately for computer and phone, and
   matched to elements by their `data-move` attribute.
 - Publish type-checks the site, commits `src/` and `static/`, and pushes to `main`.

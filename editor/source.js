@@ -5,7 +5,7 @@
  * Every function takes the current files and returns the changed ones, so the
  * caller can write them together and undo them together.
  */
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { parse } from 'svelte/compiler';
 import ts from 'typescript';
@@ -315,6 +315,68 @@ export async function moveSection(root, { loc, direction }) {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Deleting                                                                   */
+/* -------------------------------------------------------------------------- */
+
+const WRAPPERS = ['div', 'span', 'p', 'a', 'figure', 'ul', 'ol', 'li', 'dl', 'blockquote'];
+const isBlank = (node) => node.type === 'Comment' || (node.type === 'Text' && !node.data.trim());
+
+/** Deletes something from a page. `kind` is `text`, `photo`, `item` or `section`. */
+export async function removeThing(root, { loc, kind }) {
+	const fixed = () => {
+		throw new EditError("This is part of the page's design, so it can't be deleted.");
+	};
+	// The couples all share one page, so deleting there would delete from every couple.
+	if (!loc.file.startsWith('src/routes/') || /\[couple\]|\+layout/.test(loc.file)) fixed();
+	const source = await readFile(path.join(root, loc.file), 'utf8');
+	const start = offsetOf(source, loc);
+
+	let above;
+	const search = (node, parents) => {
+		if (!node || typeof node !== 'object' || above) return;
+		if (Array.isArray(node)) return node.forEach((child) => search(child, parents));
+		if (node.start === start && TAGS.includes(node.type)) return void (above = [...parents, node]);
+		const next = typeof node.type === 'string' ? [...parents, node] : parents;
+		for (const [key, value] of Object.entries(node)) {
+			if (key !== 'loc' && key !== 'name_loc') search(value, next);
+		}
+	};
+	search(parse(source, { modern: true }).fragment, []);
+	if (!above) throw new EditError('The page changed since it was loaded. Please try that again.');
+	let node = above.pop();
+	if (above.some((up) => up.type === 'EachBlock' || up.name === 'form')) fixed();
+	if (['Seo', 'TabBar', 'form'].includes(node.name)) fixed();
+	if (node.name === 'CtaBanner' && kind !== 'section') fixed();
+
+	// Take the frame or list along when nothing else is in it, and a picture's caption with it.
+	const tags = above.filter((up) => up.type !== 'Fragment');
+	while (kind !== 'section' && tags.length) {
+		const up = tags.pop();
+		if (up.type !== 'RegularElement' || !WRAPPERS.includes(up.name)) break;
+		const alone = up.fragment.nodes.every((child) => child === node || isBlank(child));
+		if (!alone && !(kind === 'photo' && up.name === 'figure')) break;
+		node = up;
+	}
+
+	let from = node.start;
+	const before = source.slice(0, from);
+	// A comment directly above a section is its title.
+	const title = kind === 'section' && before.match(/<!--(?:(?!-->)[\s\S])*-->\s*$/);
+	if (title) from = title.index;
+	from -= source.slice(0, from).match(/(\n[ \t]*)?$/)[0].length;
+	return checked(loc.file, splice(source, from, node.end, ''));
+}
+
+/** All of the site's own source, for checking whether a photo is used. */
+export async function siteText(root) {
+	let text = '';
+	for (const name of await readdir(path.join(root, 'src'), { recursive: true })) {
+		if (/\.(svelte|ts|css|html)$/.test(name)) text += await readFile(path.join(root, 'src', name));
+	}
+	return text;
+}
+
+/* -------------------------------------------------------------------------- */
 /* Photos                                                                     */
 /* -------------------------------------------------------------------------- */
 
@@ -380,7 +442,7 @@ export async function swapPhotos(root, { page, a, b, loc }) {
 	const list = await findList(root, { page, loc, photos: [a, b] });
 	if (!list) throw new EditError('Photos can only be swapped within the same gallery.');
 	const [one, two] = [a, b].map((src) => list.items.find((item) => item.src === src));
-	const describes = ['src', 'alt', 'width', 'height', 'caption', 'href', 'focus'];
+	const describes = ['src', 'alt', 'width', 'height', 'caption', 'href', 'focus', 'zoom'];
 	const valuesOf = (item) =>
 		Object.fromEntries(describes.map((key) => [key, literalValue(item.fields[key])]));
 	const edits = [
@@ -403,6 +465,7 @@ export async function editPhoto(root, { page, loc, src, photos, change }) {
 	if (change.src && !PHOTO.test(change.src)) throw new Error('Bad photo');
 	if (change.focus && !FOCUS.test(change.focus)) throw new Error('Bad crop');
 	if (change.ratio && !(change.ratio >= 0.4 && change.ratio <= 3)) throw new Error('Bad shape');
+	if ('zoom' in change && !(change.zoom >= 1 && change.zoom <= 4)) throw new Error('Bad zoom');
 	const swapped = change.src && change.src !== src;
 
 	if (photos) {
@@ -426,6 +489,7 @@ export async function editPhoto(root, { page, loc, src, photos, change }) {
 		}
 		const values = {};
 		for (const key of ['src', 'alt', 'focus']) if (change[key]) values[key] = change[key];
+		if ('zoom' in change) values.zoom = change.zoom > 1 ? change.zoom : undefined;
 		if ('ratio' in change) values.ratio = change.ratio || undefined;
 		if (swapped) {
 			if (item.fields.width) {
@@ -462,9 +526,15 @@ export async function editPhoto(root, { page, loc, src, photos, change }) {
 	if (swapped) set(banner ? 'image' : 'src', change.src);
 	// An empty description marks a background photo, which stays that way.
 	if (change.alt && named('alt')?.value?.[0]?.data) set('alt', change.alt);
-	if (change.focus) {
-		if (node.name === 'ResponsivePhoto') set('style', `object-position: ${change.focus}`);
-		else set('focus', change.focus);
+	if (change.focus) set('focus', change.focus);
+	if ('zoom' in change) {
+		const attribute = named('zoom');
+		const text = change.zoom > 1 ? ` zoom={${change.zoom}}` : '';
+		const end = node.start + 1 + node.name.length;
+		if (attribute) {
+			const gap = source.slice(0, attribute.start).match(/\s*$/)[0].length;
+			edits.push([attribute.start - gap, attribute.end, text]);
+		} else if (text) edits.push([end, end, text]);
 	}
 	if (!edits.length) return {};
 	edits.sort((x, y) => y[0] - x[0]);
@@ -473,9 +543,83 @@ export async function editPhoto(root, { page, loc, src, photos, change }) {
 	return checked(loc.file, result);
 }
 
+/** The galleries new photos can be added to: a name, the page it is on, and where its list lives. */
+export async function galleries(root) {
+	const found = [
+		{ name: 'Home: photo wall', page: '/', file: 'src/routes/wall.ts', list: 'wall' },
+		{ name: 'Home: opening slideshow', page: '/', file: 'src/routes/slides.ts', list: 'slides' },
+		...['graduates', 'couples'].map((list) => ({
+			name: `Portfolio: ${list}`,
+			page: '/portfolio/',
+			file: 'src/routes/portfolio/galleries.ts',
+			list
+		}))
+	];
+	const index = await readFile(path.join(root, 'src/lib/data/couples/index.ts'), 'utf8');
+	for (const [, slug, list] of index.matchAll(/'([\w-]+)': (\w+)/g)) {
+		const [, file] = index.match(new RegExp(`\\{ ${list} \\} from '\\./([\\w-]+\\.ts)'`)) ?? [];
+		if (!file) continue;
+		const names = slug
+			.split('-')
+			// Two letters are initials, as in AJ.
+			.map((word) => (word.length < 3 ? word : word[0]).toUpperCase() + word.slice(word.length < 3 ? 2 : 1));
+		found.push({
+			name: `Couple: ${names.join(' & ')}`,
+			page: `/${slug}/`,
+			file: `src/lib/data/couples/${file}`,
+			list
+		});
+	}
+	return found;
+}
+
+/** Adds photos to the start or end of a gallery. `gallery` is the name of one from `galleries`. */
+export async function addPhotos(root, { gallery, items, start }) {
+	const target = (await galleries(root)).find(({ name }) => name === gallery);
+	if (!target || !items?.length) throw new Error('Nothing to add');
+	const source = await readFile(path.join(root, target.file), 'utf8');
+	const tree = ts.createSourceFile(target.file, source, ts.ScriptTarget.Latest, true);
+
+	let list;
+	const visit = (node, inside) => {
+		if (ts.isVariableDeclaration(node)) inside = node.name.text === target.list;
+		if (inside && ts.isArrayLiteralExpression(node)) {
+			const first = node.elements[0];
+			if (first && ts.isObjectLiteralExpression(first) && /\bsrc:/.test(first.getText(tree))) {
+				list ??= node;
+			}
+		}
+		ts.forEachChild(node, (child) => visit(child, inside));
+	};
+	visit(tree, false);
+	if (!list) throw new EditError("That gallery couldn't be found, so nothing was added.");
+
+	const manifest = JSON.parse(await readFile(path.join(root, MANIFEST), 'utf8'));
+	const sized = /\bwidth:/.test(list.elements[0].getText(tree));
+	const at = list.elements[0].getStart(tree);
+	const indent = source.slice(source.lastIndexOf('\n', at) + 1, at);
+	const entries = items.map(({ src, alt }) => {
+		const size = manifest[src?.replace('/assets/images/', '').replace(/\.\w+$/, '')];
+		if (!PHOTO.test(src) || !size) throw new Error('Bad photo');
+		if (!alt?.trim()) throw new EditError('Please describe the photos in a few words first.');
+		const fields = [`src: ${quote(src)}`, `alt: ${quote(squash(alt).trim())}`];
+		if (sized) fields.push(`width: ${size.width}`, `height: ${size.height}`);
+		return `{\n${fields.map((field) => `${indent}\t${field}`).join(',\n')}\n${indent}}`;
+	});
+	const text = entries.join(`,\n${indent}`);
+	const end = list.elements.at(-1).end;
+	return checked(
+		target.file,
+		start
+			? splice(source, at, at, `${text},\n${indent}`)
+			: splice(source, end, end, `,\n${indent}${text}`)
+	);
+}
+
 /** Every photo that can be chosen, with its description where one is known. */
 export async function photoLibrary(root) {
 	const manifest = JSON.parse(await readFile(path.join(root, MANIFEST), 'utf8'));
+	const text = await siteText(root);
 	const known = {};
 	for (const name of await readdir(path.join(root, 'src'), { recursive: true })) {
 		if (!/\.(svelte|ts)$/.test(name)) continue;
@@ -484,15 +628,22 @@ export async function photoLibrary(root) {
 		for (const [, src, , alt] of pairs) if (alt) known[src] ??= alt.replaceAll("\\'", "'");
 	}
 	const files = await readdir(path.join(root, 'static/assets/images'), { recursive: true });
+	// Newest uploads first.
+	const added = {};
+	for (const name of files.filter((file) => file.startsWith('uploads'))) {
+		added[name.replaceAll(path.sep, '/')] = (
+			await stat(path.join(root, 'static/assets/images', name))
+		).mtimeMs;
+	}
 	return files
 		.map((name) => name.replaceAll(path.sep, '/'))
 		// Template leftovers, footer thumbnails and a photo that isn't Clara's.
 		.filter((name) => manifest[name.replace(/\.\w+$/, '')])
 		.filter((name) => !/^footer\/|placeholder|about\/tab-inspiration/.test(name))
-		.sort((a, b) => b.startsWith('uploads/') - a.startsWith('uploads/') || a.localeCompare(b))
+		.sort((a, b) => (added[b] ?? 0) - (added[a] ?? 0) || a.localeCompare(b))
 		.map((name) => {
 			const { width, height } = manifest[name.replace(/\.\w+$/, '')];
 			const src = `/assets/images/${name}`;
-			return { src, width, height, alt: known[src] ?? '' };
+			return { src, width, height, alt: known[src] ?? '', used: text.includes(src) };
 		});
 }
