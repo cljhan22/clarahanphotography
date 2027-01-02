@@ -11,7 +11,7 @@
 <!-- Opening banner -->
 <section class="services-hero-wrap">
 	<div class="banner services-hero">
-		<ResponsivePhoto src="/assets/images/services/hero-bg.webp" alt="" sizes="(max-width: 768px) 310vw, 100vw" priority />
+		<ResponsivePhoto focus="54% 100%" src="/assets/images/uploads/k-s-proposal-at-garrapata-state-park-96.webp" alt="" sizes="(max-width: 768px) 310vw, 100vw" priority />
 		<span class="services-mark" aria-hidden="true"></span>
 		<h1 class="heading">Photography Collections</h1>
 		<p>
@@ -61,7 +61,7 @@
 				<li>+ Consultation calls to plan outfits, mood boards, and detailing.</li>
 			</ul>
 			<p>Investment begins at $300</p>
-			<a class="btn btn-outline" href="/contact/">Inquire for Details</a>
+			<a class="btn btn-dark" href="/contact/">Inquire for Details</a>
 		</div>
 	</div>
 </section>
@@ -80,7 +80,7 @@
 				<li>+ Individual portraits and group photos!</li>
 			</ul>
 			<p>Investment begins at $250</p>
-			<a class="btn btn-outline" href="/contact/">Inquire for Details</a>
+			<a class="btn btn-dark" href="/contact/">Inquire for Details</a>
 		</div>
 		<div class="services-grad-collage">
 			<div class="services-grad-main">

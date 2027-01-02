@@ -63,7 +63,7 @@
 			</ul>
 
 			<div class="blog-featured-actions">
-				<a class="btn btn-outline" href="/blogs/mordecai-jessica-mori-point-engagement/">
+				<a class="btn btn-dark" href="/blogs/mordecai-jessica-mori-point-engagement/">
 					Read the Full Story
 				</a>
 				<a class="editorial-inline-link" href="/mordecai-jessica/">View Full Photo Gallery</a>

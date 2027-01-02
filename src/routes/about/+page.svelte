@@ -128,7 +128,7 @@
 			sizes="(max-width: 768px) 28vw, 289px"
 		/>
 	</div>
-	<a class="btn btn-outline" href="/portfolio/">Portfolio</a>
+	<a class="btn btn-dark" href="/portfolio/">Portfolio</a>
 </section>
 
 <CtaBanner image="/assets/images/about/cta-bg.webp" />

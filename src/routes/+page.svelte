@@ -46,7 +46,7 @@
 		being able to hold onto the moments we share with the people who mean the most to us. My hope
 		through photography is to allow you to revisit these moments for years to come.
 	</p>
-	<a class="btn btn-outline" href="/portfolio/">The Portfolio</a>
+	<a class="btn btn-dark" href="/portfolio/">The Portfolio</a>
 </section>
 
 <section class="wall" aria-label="Photographs">
@@ -73,7 +73,7 @@
 			Hi I’m Clara! Born in Melbourne, raised in Los Angeles, and currently based in the Bay Area. I
 			enjoy capturing moments with people and places I love!
 		</p>
-		<a class="btn btn-outline" href="/about/">Learn More</a>
+		<a class="btn btn-dark" href="/about/">Learn More</a>
 	</div>
 	<ResponsivePhoto
 		class="meet-small"

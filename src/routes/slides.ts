@@ -17,8 +17,9 @@ export const slides: Photo[] = [
 		alt: 'Anna and Adam sitting close in golden light during their La Jolla engagement session'
 	},
 	{
-		src: '/assets/images/home/hero-slide-4.webp',
-		alt: 'Clara and AJ walking hand in hand across a terrace at Montalvo Arts Center'
+		src: '/assets/images/uploads/k-s-proposal-at-garrapata-state-park-56.webp',
+		alt: 'A couple walking hand in hand along the coast after getting engaged.',
+		focus: '50% 63%'
 	},
 	{
 		src: '/assets/images/home/hero-slide-5.webp',

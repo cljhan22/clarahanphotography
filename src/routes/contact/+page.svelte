@@ -132,7 +132,7 @@
 		<p class={['contact-error', error && 'is-visible']} role="alert">{error}</p>
 
 		<div class="contact-submit-wrap">
-			<button type="submit" class="btn btn-outline contact-submit" aria-disabled={sending}>
+			<button type="submit" class="btn btn-dark contact-submit" aria-disabled={sending}>
 				{sending ? 'Sending…' : "Let's Connect"}
 			</button>
 		</div>
